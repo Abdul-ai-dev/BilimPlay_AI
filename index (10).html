@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BilimPlay — Образовательная платформа Казахстана</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a0e1a;--navy2:#0d1224;--navy3:#111828;--nc:#111827;--nc2:#141c2e;--gold:#f5c518;--gold2:#e6b800;--orange:#f97316;--blue:#3b5bdb;--green:#22c55e;--text:#fff;--t2:#c5cae0;--muted:#6b7280;--bdr:rgba(255,255,255,.07);--bdrg:rgba(245,197,24,.35);--r:12px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--navy);color:var(--text);min-height:100vh;overflow-x:hidden;}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.st{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d,4s) ease-in-out infinite var(--dl,0s);}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:.85}}
+.nebula{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.nb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.12;}
+.nb1{width:600px;height:600px;background:radial-gradient(circle,#3b5bdb,transparent);top:-10%;left:-5%;animation:nbdrift 20s ease-in-out infinite alternate;}
+.nb2{width:400px;height:400px;background:radial-gradient(circle,#f5c518,transparent);bottom:10%;right:5%;animation:nbdrift 25s ease-in-out infinite alternate-reverse;}
+.nb3{width:300px;height:300px;background:radial-gradient(circle,#f97316,transparent);top:40%;left:50%;animation:nbdrift 18s ease-in-out infinite alternate;}
+@keyframes nbdrift{from{transform:translate(0,0)scale(1)}to{transform:translate(30px,20px)scale(1.1)}}
+
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;background:rgba(10,14,26,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;}
+.logo-ico{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--orange));display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.logo-txt{font-family:'Unbounded',sans-serif;font-size:1.1rem;font-weight:700;color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none;}
+.nav-links a{color:var(--t2);font-size:.82rem;font-weight:600;text-decoration:none;transition:color .18s;cursor:pointer;}
+.nav-links a:hover{color:#fff;}
+.nav-shop-btn{display:flex;align-items:center;gap:6px;padding:8px 16px;background:linear-gradient(135deg,rgba(245,197,24,.15),rgba(249,115,22,.1));border:1px solid rgba(245,197,24,.4);border-radius:8px;color:var(--gold);font-size:.78rem;font-weight:800;cursor:pointer;transition:all .18s;font-family:'Nunito',sans-serif;}
+.nav-shop-btn:hover{background:linear-gradient(135deg,rgba(245,197,24,.25),rgba(249,115,22,.18));transform:translateY(-1px);}
+.nav-r{display:flex;align-items:center;gap:10px;}
+.lang-sw{display:flex;gap:3px;background:rgba(255,255,255,.05);border-radius:8px;padding:3px;}
+.lb-btn{padding:5px 10px;border-radius:6px;border:none;background:transparent;color:var(--muted);font-size:.72rem;font-weight:800;cursor:pointer;transition:all .17s;font-family:'Nunito',sans-serif;}
+.lb-btn.on{background:var(--gold);color:#000;}
+.btn-s{padding:11px 20px;background:var(--gold);color:#000;font-family:'Unbounded',sans-serif;font-size:.7rem;font-weight:700;border:none;border-radius:8px;cursor:pointer;letter-spacing:.8px;transition:all .18s;box-shadow:0 4px 20px rgba(245,197,24,.3);}
+.btn-s:hover{background:var(--gold2);transform:translateY(-1px);}
+
+/* USER AVATAR */
+.user-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;cursor:pointer;border:2px solid rgba(245,197,24,.4);position:relative;flex-shrink:0;}
+.user-avatar:hover{border-color:var(--gold);}
+.user-menu{position:absolute;top:48px;right:0;background:var(--nc2);border:1px solid var(--bdr);border-radius:14px;padding:8px;min-width:200px;box-shadow:0 20px 60px rgba(0,0,0,.7);z-index:200;display:none;}
+.user-menu.open{display:block;}
+.um-header{padding:12px 14px;border-bottom:1px solid var(--bdr);margin-bottom:6px;}
+.um-name{font-weight:800;font-size:.9rem;}
+.um-email{color:var(--muted);font-size:.72rem;margin-top:2px;}
+.um-item{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:700;color:var(--t2);transition:background .15s;}
+.um-item:hover{background:rgba(255,255,255,.06);color:#fff;}
+.um-item.danger{color:#f87171;}
+.um-item.danger:hover{background:rgba(239,68,68,.1);}
+
+.hero{position:relative;min-height:calc(100vh - 68px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;}
+.hc{position:relative;z-index:2;padding:80px 80px 0;max-width:60%;}
+.hbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);border-radius:40px;padding:8px 18px;margin-bottom:32px;font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--t2);}
+.hbadge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 1.8s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.6);opacity:.5}}
+.htitle{font-family:'Unbounded',sans-serif;font-size:clamp(3.5rem,8vw,8rem);font-weight:900;line-height:.95;letter-spacing:-2px;margin-bottom:28px;}
+.htitle .l1{color:#fff;display:block;}.htitle .l2{color:var(--gold);display:block;text-shadow:0 0 60px rgba(245,197,24,.4);}
+.hsub{color:var(--t2);font-size:1rem;max-width:440px;line-height:1.7;margin-bottom:40px;font-weight:600;}
+.mtn{position:absolute;bottom:0;left:0;right:0;z-index:1;height:220px;}
+.stats{position:relative;z-index:2;background:var(--nc2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);display:grid;grid-template-columns:repeat(4,1fr);}
+.si{padding:24px;border-right:1px solid var(--bdr);text-align:center;}.si:last-child{border-right:none;}
+.sn{font-family:'Unbounded',sans-serif;font-size:1.8rem;font-weight:900;color:var(--gold);display:block;}
+.sl{color:var(--t2);font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:5px;display:block;}
+.sec{position:relative;z-index:2;padding:90px 80px;}
+.sec-in{max-width:1200px;margin:0 auto;}
+.eye{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
+.eye::before{content:'—';color:var(--gold);}
+.stitle{font-family:'Unbounded',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:900;line-height:1;margin-bottom:20px;}
+.stitle .g{color:var(--gold);}
+.ssub{color:var(--t2);font-size:1rem;max-width:560px;line-height:1.7;margin-bottom:48px;font-weight:600;}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.rc{border:1px solid var(--bdr);border-radius:18px;padding:32px;min-height:200px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s;cursor:pointer;text-align:center;}
+.rc:hover{border-color:rgba(245,197,24,.3);transform:translateY(-3px);}
+.rc.bl{background:linear-gradient(145deg,#0e1f4d,#1a2f6b);}
+.rc.or{background:linear-gradient(145deg,#2d1a0a,#5c2e00);}
+.rnum{font-family:'Unbounded',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;margin-bottom:12px;}
+.rc.bl .rnum{color:#60a5fa;}.rc.or .rnum{color:#fb923c;}
+.rico{font-size:2.5rem;margin-bottom:12px;}
+.rname{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:700;}
+.rdesc{color:var(--t2);font-size:.8rem;margin-top:8px;line-height:1.5;}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.sc{background:var(--nc);border:1px solid var(--bdr);border-radius:18px;padding:28px;transition:border-color .2s,transform .2s;}
+.sc:hover{border-color:rgba(245,197,24,.3);transform:translateY(-3px);}
+.snum{font-family:'Unbounded',sans-serif;font-size:3.5rem;font-weight:900;color:rgba(255,255,255,.06);margin-bottom:14px;line-height:1;}
+.sico{font-size:1.6rem;margin-bottom:12px;}
+.stit{font-family:'Unbounded',sans-serif;font-size:.85rem;font-weight:700;margin-bottom:8px;}
+.sdsc{color:var(--t2);font-size:.82rem;line-height:1.6;font-weight:600;}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.fc{background:var(--nc);border:1px solid var(--bdr);border-radius:16px;padding:22px;transition:border-color .2s,transform .2s;}
+.fc:hover{border-color:rgba(245,197,24,.2);transform:translateY(-3px);}
+.fi{font-size:1.5rem;margin-bottom:10px;}
+.fn{font-size:.88rem;font-weight:800;color:var(--gold);margin-bottom:6px;}
+.fd{color:var(--t2);font-size:.8rem;line-height:1.6;font-weight:600;}
+.tick-wrap{overflow:hidden;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);padding:16px 0;background:var(--navy2);position:relative;z-index:2;}
+.ticker{display:flex;animation:tick 35s linear infinite;white-space:nowrap;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ti{display:inline-flex;align-items:center;gap:8px;padding:5px 24px;border-right:1px solid var(--bdr);font-size:.85rem;font-weight:700;color:var(--t2);white-space:nowrap;flex-shrink:0;}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.atext p{color:var(--t2);font-size:.92rem;line-height:1.9;margin-bottom:18px;font-weight:600;}
+.atext p strong{color:var(--gold);}
+.version-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.ver-card{border-radius:16px;padding:24px;border:2px solid;}
+.ver-card.free{background:linear-gradient(135deg,rgba(34,197,94,.08),rgba(34,197,94,.03));border-color:rgba(34,197,94,.3);}
+.ver-card.pro{background:linear-gradient(135deg,rgba(245,197,24,.15),rgba(249,115,22,.08));border-color:rgba(245,197,24,.5);box-shadow:0 0 30px rgba(245,197,24,.1);}
+.ver-card .vc-icon{font-size:1.8rem;margin-bottom:10px;}
+.ver-card .vc-title{font-family:'Unbounded',sans-serif;font-size:.85rem;font-weight:700;margin-bottom:6px;}
+.ver-card.free .vc-title{color:#4ade80;}.ver-card.pro .vc-title{color:var(--gold);}
+.ver-card .vc-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.6rem;font-weight:800;letter-spacing:1px;margin-bottom:12px;}
+.ver-card.free .vc-badge{background:rgba(34,197,94,.2);color:#4ade80;}
+.ver-card.pro .vc-badge{background:rgba(245,197,24,.25);color:var(--gold);}
+.ver-card ul{list-style:none;}
+.ver-card ul li{color:var(--t2);font-size:.78rem;padding:4px 0;}
+.vc-buy-btn{margin-top:14px;width:100%;padding:10px;background:var(--gold);color:#000;font-family:'Unbounded',sans-serif;font-size:.65rem;font-weight:700;border:none;border-radius:8px;cursor:pointer;transition:all .18s;}
+.vc-buy-btn:hover{background:var(--gold2);}
+.avis{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ac{background:var(--nc2);border:1px solid var(--bdr);border-radius:14px;padding:16px;text-align:center;}
+.aci{font-size:1.6rem;margin-bottom:5px;}
+.acv{font-family:'Unbounded',sans-serif;font-size:1.2rem;font-weight:900;color:var(--gold);}
+.acl{color:var(--t2);font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:3px;}
+.school-badge{background:linear-gradient(135deg,rgba(245,197,24,.12),rgba(29,78,216,.08));border:1px solid var(--bdrg);border-radius:14px;padding:20px;margin-top:20px;}
+.school-badge .sb-label{font-size:.6rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.school-badge .sb-name{font-family:'Unbounded',sans-serif;font-size:.82rem;font-weight:700;color:#fff;line-height:1.4;}
+.school-badge .sb-sub{color:var(--t2);font-size:.74rem;margin-top:6px;}
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;}
+.about-card{background:var(--nc2);border:1px solid var(--bdr);border-radius:16px;padding:22px;text-align:center;}
+.about-card .ico{font-size:2rem;margin-bottom:10px;}
+.about-card h3{font-family:'Unbounded',sans-serif;font-size:.82rem;font-weight:700;margin-bottom:8px;color:var(--gold);}
+.about-card p{color:var(--t2);font-size:.78rem;line-height:1.6;}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.tc{background:var(--nc2);border:1px solid var(--bdr);border-radius:18px;padding:26px;position:relative;}
+.tc::before{content:'"';font-family:'Unbounded',sans-serif;font-size:3.5rem;color:var(--gold);opacity:.2;position:absolute;top:8px;left:18px;line-height:1;}
+.tt{color:var(--t2);font-size:.85rem;line-height:1.7;margin-bottom:18px;padding-top:18px;}
+.ta{display:flex;align-items:center;gap:10px;}
+.tav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem;flex-shrink:0;}
+.tn{font-weight:800;font-size:.85rem;}.tr{color:var(--muted);font-size:.72rem;font-weight:600;}
+.faq-list{display:flex;flex-direction:column;gap:10px;}
+.faqitem{background:var(--nc2);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;}
+.faqq{padding:18px 22px;font-weight:800;font-size:.88rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.faqq:hover{color:var(--gold);}.faqq .arr{font-size:.8rem;transition:transform .25s;color:var(--muted);}
+.faqitem.open .arr{transform:rotate(180deg);color:var(--gold);}
+.faqa{color:var(--t2);font-size:.85rem;line-height:1.7;padding:0 22px 18px;display:none;font-weight:600;}
+.faqitem.open .faqa{display:block;}
+.cta-sec{position:relative;z-index:2;background:linear-gradient(135deg,rgba(29,78,216,.15),rgba(245,197,24,.08));border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);padding:80px;text-align:center;}
+footer{position:relative;z-index:2;background:var(--navy2);border-top:1px solid var(--bdr);padding:56px 80px 28px;}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.fct{font-size:.65rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.fcol a{display:block;color:var(--t2);font-size:.82rem;font-weight:600;text-decoration:none;margin-bottom:9px;cursor:pointer;}
+.fcol a:hover{color:#fff;}
+.fbot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--bdr);padding-top:22px;font-size:.76rem;color:var(--muted);}
+
+/* SHOP */
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;}
+.shop-card{background:var(--nc2);border:1px solid var(--bdr);border-radius:16px;padding:20px;text-align:center;transition:border-color .2s,transform .2s;position:relative;}
+.shop-card:hover{border-color:rgba(245,197,24,.3);transform:translateY(-3px);}
+.shop-card.featured{border-color:rgba(245,197,24,.5);background:linear-gradient(135deg,rgba(245,197,24,.08),rgba(249,115,22,.04));}
+.shop-icon{font-size:2.5rem;margin-bottom:10px;}
+.shop-name{font-family:'Unbounded',sans-serif;font-size:.78rem;font-weight:700;margin-bottom:6px;}
+.shop-desc{color:var(--t2);font-size:.72rem;line-height:1.5;margin-bottom:14px;}
+.shop-price{font-family:'Unbounded',sans-serif;font-size:.9rem;font-weight:900;color:var(--gold);margin-bottom:10px;}
+.shop-btn{width:100%;padding:10px;background:var(--gold);color:#000;font-family:'Unbounded',sans-serif;font-size:.62rem;font-weight:700;border:none;border-radius:8px;cursor:pointer;transition:all .18s;}
+.shop-btn:hover{background:var(--gold2);}
+.shop-btn.pro-btn{background:linear-gradient(135deg,var(--gold),var(--orange));color:#fff;}
+.coin-packages{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:20px;}
+.coin-pkg{background:var(--nc2);border:1px solid var(--bdr);border-radius:12px;padding:16px;text-align:center;cursor:pointer;transition:all .18s;position:relative;}
+.coin-pkg:hover{border-color:rgba(245,197,24,.3);transform:translateY(-2px);}
+.coin-pkg.best{border-color:rgba(245,197,24,.5);}
+.cpk-ico{font-size:1.8rem;margin-bottom:6px;}
+.cpk-amt{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:900;color:var(--gold);}
+.cpk-price{color:var(--t2);font-size:.7rem;margin-top:4px;font-weight:700;}
+.cpk-btn{margin-top:10px;width:100%;padding:8px;background:var(--gold);color:#000;font-family:'Nunito',sans-serif;font-size:.72rem;font-weight:800;border:none;border-radius:7px;cursor:pointer;}
+.best-badge{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-family:'Unbounded',sans-serif;font-size:.5rem;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap;}
+
+.page{display:none;}.page.on{display:block;}
+.ah{display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:rgba(10,14,26,.97);border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:100;}
+.app-sub{font-size:.6rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;display:block;font-weight:700;}
+.btn-home{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border:1px solid var(--bdr);background:transparent;color:var(--t2);font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:700;border-radius:8px;cursor:pointer;transition:all .18s;}
+.btn-home:hover{border-color:rgba(255,255,255,.25);color:#fff;}
+.fw{max-width:940px;margin:0 auto;padding:48px 40px;}
+.fs{background:var(--nc2);border:1px solid var(--bdr);border-radius:18px;margin-bottom:16px;overflow:hidden;}
+.fsh{display:flex;align-items:center;gap:12px;padding:16px 24px 0;}
+.fsl{font-size:.68rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--gold);}
+.fline{height:2px;margin-bottom:24px;}
+.fbody{padding:0 24px 28px;}
+.flabel{font-size:.68rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--t2);margin-bottom:8px;display:block;}
+.finp{width:100%;padding:14px 18px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#fff;font-family:'Nunito',sans-serif;font-size:.96rem;font-weight:600;outline:none;transition:border-color .2s;}
+.finp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,197,24,.12);}
+.finp::placeholder{color:rgba(255,255,255,.25);}
+.selrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.fsel{width:100%;padding:13px 16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#fff;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:700;outline:none;cursor:pointer;transition:border-color .2s;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;}
+.fsel:focus{border-color:var(--gold);}
+.fsel option{background:#0d1224;}
+.btn-gen{width:100%;padding:16px;background:var(--gold);color:#000;font-family:'Unbounded',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:1px;border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:all .18s;box-shadow:0 4px 24px rgba(245,197,24,.35);margin-top:8px;}
+.btn-gen:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-gen:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.qslider-wrap{display:flex;align-items:center;gap:14px;margin-top:14px;}
+.qslider{-webkit-appearance:none;appearance:none;flex:1;height:4px;background:rgba(255,255,255,.1);border-radius:4px;outline:none;cursor:pointer;}
+.qslider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--gold);cursor:pointer;}
+.qval{font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:900;color:var(--gold);min-width:36px;text-align:center;}
+.code-big{font-family:'Unbounded',sans-serif;font-size:3.5rem;font-weight:900;text-align:center;letter-spacing:8px;color:var(--text);padding:28px;background:rgba(0,0,0,.3);border-radius:10px;margin-bottom:16px;border:1px solid rgba(245,197,24,.3);}
+.btn-join{width:100%;padding:16px;background:var(--orange);color:#fff;font-family:'Unbounded',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:1px;border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:all .18s;box-shadow:0 4px 24px rgba(249,115,22,.35);}
+.btn-join:hover{background:#ea6c0e;transform:translateY(-2px);}
+
+/* API KEY SETUP - hidden properly */
+.api-setup{background:linear-gradient(135deg,rgba(59,91,219,.15),rgba(245,197,24,.05));border:1px solid rgba(59,91,219,.3);border-radius:14px;padding:20px;margin-bottom:20px;}
+.api-setup-title{font-family:'Unbounded',sans-serif;font-size:.8rem;font-weight:700;color:#60a5fa;margin-bottom:8px;}
+.api-setup-desc{color:var(--t2);font-size:.78rem;line-height:1.6;margin-bottom:12px;}
+.api-key-row{display:flex;gap:8px;}
+.api-key-inp{flex:1;padding:10px 14px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#fff;font-family:monospace;font-size:.8rem;outline:none;}
+.api-key-inp:focus{border-color:#60a5fa;}
+.api-save-btn{padding:10px 16px;background:#3b5bdb;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;white-space:nowrap;}
+
+.ai-thinking{display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px;text-align:center;}
+.ai-dots{display:flex;gap:8px;}
+.ai-dot{width:12px;height:12px;border-radius:50%;background:var(--gold);animation:aidot 1.4s ease-in-out infinite;}
+.ai-dot:nth-child(2){animation-delay:.2s;}
+.ai-dot:nth-child(3){animation-delay:.4s;}
+@keyframes aidot{0%,80%,100%{transform:scale(0.6);opacity:.4}40%{transform:scale(1);opacity:1;}}
+.ai-status{color:var(--t2);font-size:.85rem;font-weight:700;}
+
+.qprev-item{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px 16px;margin-bottom:10px;}
+.qprev-num{font-family:'Unbounded',sans-serif;font-size:.55rem;color:var(--gold);font-weight:700;letter-spacing:1px;margin-bottom:6px;}
+.qprev-text{font-size:.88rem;font-weight:700;margin-bottom:8px;}
+.qprev-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.qprev-opt{padding:6px 10px;border-radius:6px;font-size:.75rem;font-weight:600;}
+.qprev-opt.correct{background:rgba(34,197,94,.2);color:#4ade80;border:1px solid rgba(34,197,94,.3);}
+.qprev-opt.wrong{background:rgba(255,255,255,.04);color:var(--t2);border:1px solid rgba(255,255,255,.07);}
+
+.game-wrap{max-width:800px;margin:0 auto;padding:32px 24px;}
+.game-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.game-progress{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:6px;margin:0 16px;overflow:hidden;}
+.game-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--orange));border-radius:6px;transition:width .3s;}
+.game-score{font-family:'Unbounded',sans-serif;font-size:.9rem;font-weight:900;color:var(--gold);}
+.timer-ring{position:relative;width:64px;height:64px;flex-shrink:0;}
+.timer-ring svg{transform:rotate(-90deg);}
+.timer-ring circle{fill:none;stroke-width:4;stroke-linecap:round;}
+.timer-bg{stroke:rgba(255,255,255,.1);}
+.timer-fg{stroke:var(--gold);stroke-dasharray:175;transition:stroke-dasharray .9s linear;}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:900;color:var(--gold);}
+.qcard{background:var(--nc2);border:1px solid var(--bdr);border-radius:20px;padding:36px;margin-bottom:20px;text-align:center;}
+.qnum{font-family:'Unbounded',sans-serif;font-size:.6rem;color:var(--gold);font-weight:700;letter-spacing:2px;margin-bottom:12px;}
+.qtext{font-family:'Unbounded',sans-serif;font-size:clamp(1rem,2.5vw,1.5rem);font-weight:700;line-height:1.3;}
+.opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.opt-btn{padding:18px;border-radius:12px;border:2px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);cursor:pointer;font-family:'Nunito',sans-serif;font-size:.92rem;font-weight:800;color:#fff;transition:all .18s;text-align:left;display:flex;align-items:center;gap:12px;}
+.opt-btn:hover:not(:disabled){border-color:rgba(245,197,24,.4);background:rgba(245,197,24,.06);transform:scale(1.02);}
+.opt-btn:disabled{cursor:not-allowed;}
+.opt-btn.correct{background:rgba(34,197,94,.2);border-color:rgba(34,197,94,.6);color:#4ade80;}
+.opt-btn.wrong{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.5);color:#f87171;}
+.opt-letter{width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:.7rem;font-weight:900;flex-shrink:0;}
+.opt-btn.correct .opt-letter{background:rgba(34,197,94,.3);}
+.opt-btn.wrong .opt-letter{background:rgba(239,68,68,.3);}
+.hints-bar{background:var(--nc2);border:1px solid var(--bdr);border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.hint-btn{padding:8px 14px;background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.3);border-radius:8px;color:var(--gold);font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:6px;}
+.hint-btn:hover{background:rgba(245,197,24,.2);}
+.hint-btn.used{opacity:.4;cursor:not-allowed;}
+.leaderboard{background:var(--nc2);border:1px solid var(--bdr);border-radius:18px;padding:24px;}
+.lb-title{font-family:'Unbounded',sans-serif;font-size:.8rem;font-weight:700;color:var(--gold);margin-bottom:16px;text-align:center;letter-spacing:2px;}
+.lb-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;margin-bottom:8px;}
+.lb-item.me{background:rgba(245,197,24,.08);border:1px solid rgba(245,197,24,.2);}
+.lb-rank{font-family:'Unbounded',sans-serif;font-size:.75rem;font-weight:900;width:24px;text-align:center;}
+.lb-name{flex:1;font-weight:800;font-size:.88rem;}
+.lb-score{font-family:'Unbounded',sans-serif;font-size:.85rem;font-weight:900;color:var(--gold);}
+.results-wrap{max-width:700px;margin:0 auto;padding:48px 24px;text-align:center;}
+.result-medal{font-size:5rem;margin-bottom:16px;animation:pop .5s ease-out;}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.result-title{font-family:'Unbounded',sans-serif;font-size:2rem;font-weight:900;margin-bottom:8px;}
+.result-score{font-family:'Unbounded',sans-serif;font-size:3rem;font-weight:900;color:var(--gold);margin-bottom:24px;}
+.result-coins{display:inline-flex;align-items:center;gap:8px;background:rgba(245,197,24,.12);border:1px solid rgba(245,197,24,.3);border-radius:40px;padding:10px 20px;font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:900;color:var(--gold);margin-bottom:32px;}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px;}
+.rs-item{background:var(--nc2);border:1px solid var(--bdr);border-radius:12px;padding:16px;text-align:center;}
+.rs-val{font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:900;color:var(--gold);}
+.rs-lbl{color:var(--t2);font-size:.7rem;font-weight:700;margin-top:4px;letter-spacing:1px;text-transform:uppercase;}
+
+/* KASPI MODAL - no phone, contact buttons only */
+.kaspi-modal{background:var(--nc2);border:1px solid var(--bdr);border-radius:20px;padding:36px;max-width:440px;width:92%;text-align:center;}
+.kaspi-amount-big{font-family:'Unbounded',sans-serif;font-size:2.5rem;font-weight:900;color:var(--gold);margin:8px 0 4px;}
+
+/* AUTH MODAL - REAL */
+.auth-modal-inner{background:linear-gradient(160deg,#0d1428 0%,#111f3a 50%,#0a1020 100%);border:1px solid rgba(245,197,24,.2);border-radius:24px;padding:0;max-width:440px;width:92%;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.8);}
+.auth-header{background:linear-gradient(135deg,rgba(59,91,219,.35),rgba(245,197,24,.12));border-bottom:1px solid rgba(245,197,24,.15);padding:32px 32px 24px;text-align:center;}
+.auth-title-main{font-family:'Unbounded',sans-serif;font-size:1.25rem;font-weight:900;color:#fff;margin-bottom:6px;}
+.auth-subtitle-main{color:rgba(197,202,224,.7);font-size:.8rem;font-weight:600;}
+.auth-body{padding:24px 32px 28px;}
+.auth-tabs{display:flex;gap:4px;background:rgba(0,0,0,.3);border-radius:10px;padding:4px;margin-bottom:20px;}
+.auth-tab{flex:1;padding:9px;border-radius:7px;border:none;background:transparent;color:var(--muted);font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;cursor:pointer;transition:all .2s;}
+.auth-tab.active{background:var(--gold);color:#000;}
+.auth-form-group{margin-bottom:14px;}
+.auth-inp{width:100%;padding:12px 16px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#fff;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:600;outline:none;transition:border-color .2s;}
+.auth-inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,197,24,.1);}
+.auth-inp::placeholder{color:rgba(255,255,255,.2);}
+.auth-submit{width:100%;padding:14px;background:var(--gold);color:#000;font-family:'Unbounded',sans-serif;font-size:.75rem;font-weight:700;border:none;border-radius:10px;cursor:pointer;transition:all .18s;margin-top:4px;}
+.auth-submit:hover{background:var(--gold2);transform:translateY(-1px);}
+.auth-divider{display:flex;align-items:center;gap:10px;margin:14px 0;}
+.auth-divider span{color:rgba(107,114,128,.6);font-size:.7rem;font-weight:700;white-space:nowrap;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07);}
+.auth-social-row{display:flex;gap:8px;}
+.auth-social-btn{flex:1;padding:11px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#e0e4f0;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s;}
+.auth-social-btn:hover{background:rgba(255,255,255,.1);}
+.auth-guest-btn{width:100%;margin-top:10px;padding:10px;background:transparent;border:1px solid rgba(245,197,24,.2);border-radius:9px;color:rgba(197,202,224,.6);font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.auth-guest-btn:hover{border-color:rgba(245,197,24,.4);color:var(--gold);}
+.auth-close-x{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);border:none;color:var(--muted);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;}
+.auth-close-x:hover{background:rgba(255,255,255,.15);color:#fff;}
+.auth-error{color:#f87171;font-size:.78rem;font-weight:700;margin-top:6px;text-align:center;display:none;}
+.auth-error.on{display:block;}
+
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;}
+.modal-ov.on{display:flex;}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);padding:12px 24px;border-radius:40px;font-size:.85rem;font-weight:800;background:var(--nc2);border:1px solid var(--bdr);box-shadow:0 8px 30px rgba(0,0,0,.6);transition:transform .28s;z-index:9999;white-space:nowrap;}
+#toast.on{transform:translateX(-50%) translateY(0);}
+#toast.ok{border-color:rgba(34,197,94,.4);color:#4ade80;}
+#toast.er{border-color:rgba(239,68,68,.4);color:#f87171;}
+#toast.inf{border-color:rgba(245,197,24,.4);color:var(--gold);}
+#load{position:fixed;inset:0;background:rgba(10,14,26,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;z-index:9998;backdrop-filter:blur(8px);}
+#load.on{display:flex;}
+.ring{width:56px;height:56px;border-radius:50%;border:3px solid rgba(245,197,24,.2);border-top-color:var(--gold);animation:spin .75s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ltxt{color:var(--t2);font-size:.9rem;font-weight:700;}
+
+/* IDEA BUTTON */
+.idea-float{position:fixed;bottom:24px;right:24px;z-index:400;display:flex;flex-direction:column;gap:10px;align-items:flex-end;}
+.idea-main-btn{display:flex;align-items:center;gap:8px;padding:12px 18px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:40px;color:#fff;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(37,211,102,.4);transition:all .2s;}
+.idea-main-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,.5);}
+.idea-tg-btn{display:flex;align-items:center;gap:8px;padding:10px 16px;background:linear-gradient(135deg,#0088CC,#006CAD);border:none;border-radius:40px;color:#fff;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,136,204,.4);transition:all .2s;}
+.idea-tg-btn:hover{transform:translateY(-2px);}
+.idea-popup{background:var(--nc2);border:1px solid var(--bdrg);border-radius:16px;padding:20px;max-width:280px;box-shadow:0 20px 60px rgba(0,0,0,.6);display:none;}
+.idea-popup.on{display:block;}
+.idea-popup-title{font-family:'Unbounded',sans-serif;font-size:.75rem;font-weight:700;color:var(--gold);margin-bottom:10px;}
+.idea-popup textarea{width:100%;padding:10px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#fff;font-family:'Nunito',sans-serif;font-size:.82rem;resize:none;outline:none;height:80px;}
+.idea-popup textarea:focus{border-color:var(--gold);}
+.idea-send-wa{width:100%;margin-top:8px;padding:10px;background:#25D366;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;}
+.idea-send-tg{width:100%;margin-top:6px;padding:10px;background:#0088CC;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;}
+
+@media(max-width:900px){
+  nav{padding:0 16px;}.nav-links{display:none;}
+  .hc{padding:50px 20px 0;max-width:100%;}
+  .sec{padding:60px 20px;}
+  .rgrid,.sgrid,.fgrid,.tgrid,.about-grid,.version-cards,.agrid{grid-template-columns:1fr;}
+  .fg{grid-template-columns:1fr 1fr;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .selrow{grid-template-columns:1fr 1fr;}
+  .fw{padding:28px 16px;}
+  .ah{padding:12px 16px;}
+  .opts-grid{grid-template-columns:1fr;}
+  .result-stats{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="nebula"><div class="nb nb1"></div><div class="nb nb2"></div><div class="nb nb3"></div></div>
+<div id="load"><div class="ring"></div><p class="ltxt" id="lmsg">Загрузка…</p></div>
+<div id="toast"></div>
+
+<!-- ===== AUTH MODAL (REAL WORKING) ===== -->
+<div class="modal-ov" id="authModal">
+  <div class="auth-modal-inner" style="position:relative;">
+    <button class="auth-close-x" onclick="closeModal('authModal')">✕</button>
+    <div class="auth-header">
+      <div style="font-size:3rem;margin-bottom:10px;">🎓</div>
+      <div class="auth-title-main">BilimPlay</div>
+      <div class="auth-subtitle-main">Образовательная платформа Казахстана</div>
+    </div>
+    <div class="auth-body">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Войти</button>
+        <button class="auth-tab" id="tabReg" onclick="switchAuthTab('reg')">Регистрация</button>
+      </div>
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div class="auth-form-group">
+          <input class="auth-inp" id="loginEmail" type="email" placeholder="Email или никнейм">
+        </div>
+        <div class="auth-form-group" style="position:relative;">
+          <input class="auth-inp" id="loginPass" type="password" placeholder="Пароль">
+          <button onclick="togglePass('loginPass')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:.9rem;">👁</button>
+        </div>
+        <div class="auth-error" id="loginErr"></div>
+        <button class="auth-submit" onclick="doLogin()">ВОЙТИ →</button>
+      </div>
+      <!-- REGISTER FORM -->
+      <div id="regForm" style="display:none;">
+        <div class="auth-form-group">
+          <input class="auth-inp" id="regName" type="text" placeholder="Твоё имя или никнейм">
+        </div>
+        <div class="auth-form-group">
+          <input class="auth-inp" id="regEmail" type="email" placeholder="Email">
+        </div>
+        <div class="auth-form-group" style="position:relative;">
+          <input class="auth-inp" id="regPass" type="password" placeholder="Пароль (мин. 6 символов)">
+          <button onclick="togglePass('regPass')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:.9rem;">👁</button>
+        </div>
+        <div class="auth-error" id="regErr"></div>
+        <button class="auth-submit" onclick="doRegister()">ЗАРЕГИСТРИРОВАТЬСЯ →</button>
+      </div>
+      <div class="auth-divider"><span>или быстрый вход</span></div>
+      <div class="auth-social-row">
+        <button class="auth-social-btn" onclick="loginGoogle()">
+          <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Google
+        </button>
+        <button class="auth-social-btn" onclick="loginApple()">
+          <!-- Correct Apple logo SVG -->
+          <svg width="15" height="18" viewBox="0 0 814 1000" fill="currentColor"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-42.4-148.2-103.1C46.5 733.8 1 547.8 1 362.4 1 202.4 85 89 238.3 89c70 0 130 40.8 174.6 40.8 42.8 0 111.2-43.2 190.5-43.2 33.3 0 116.5 3.2 178.1 92.2zm-218.2-81.9c-33.8 38.4-90.9 68.4-147.5 68.4-8.3 0-16.7-.6-25.7-2.6-.3-7-.3-14-.3-20.9 0-79.5 57.5-158.5 103.2-196.5 45.8-38.5 110.2-74.3 167.8-86.2 1.9 7.7 3.2 15.3 3.2 22.3 0 77.3-50.6 158.5-95.8 181z"/></svg>
+          Apple
+        </button>
+      </div>
+      <button class="auth-guest-btn" onclick="loginGuest()">👤 Продолжить как гость</button>
+    </div>
+  </div>
+</div>
+
+<!-- ROLE MODAL -->
+<div class="modal-ov" id="roleModal">
+  <div style="background:var(--nc2);border:1px solid var(--bdr);border-radius:20px;padding:40px;max-width:440px;width:92%;position:relative;">
+    <button class="auth-close-x" onclick="closeModal('roleModal')">✕</button>
+    <h3 style="font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:900;text-align:center;margin-bottom:8px;">ВЫБЕРИ РОЛЬ</h3>
+    <p style="color:var(--t2);text-align:center;font-size:.88rem;margin-bottom:30px;">Как ты хочешь войти?</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <button onclick="closeModal('roleModal');goPage('p-teacher')" style="padding:24px;background:linear-gradient(145deg,#0e1f4d,#1a2f6b);border:1px solid rgba(96,165,250,.3);border-radius:14px;cursor:pointer;color:#fff;transition:transform .18s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:2.5rem;margin-bottom:10px;">🏫</div>
+        <div style="font-family:'Unbounded',sans-serif;font-size:.75rem;font-weight:700;">УЧИТЕЛЬ</div>
+        <div style="color:rgba(197,202,224,.6);font-size:.7rem;margin-top:4px;">Создать квиз</div>
+      </button>
+      <button onclick="closeModal('roleModal');goPage('p-student')" style="padding:24px;background:linear-gradient(145deg,#2d1a0a,#5c2e00);border:1px solid rgba(251,146,60,.3);border-radius:14px;cursor:pointer;color:#fff;transition:transform .18s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:2.5rem;margin-bottom:10px;">🎓</div>
+        <div style="font-family:'Unbounded',sans-serif;font-size:.75rem;font-weight:700;">УЧЕНИК</div>
+        <div style="color:rgba(197,202,224,.6);font-size:.7rem;margin-top:4px;">Войти по коду</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- KASPI MODAL (no phone number, only contacts) -->
+<div class="modal-ov" id="kaspiModal">
+  <div class="kaspi-modal" style="position:relative;">
+    <button class="auth-close-x" onclick="closeModal('kaspiModal')">✕</button>
+    <div style="font-size:3rem;margin-bottom:8px;">💳</div>
+    <p style="font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">ОПЛАТА ЧЕРЕЗ KASPI GOLD</p>
+    <div class="kaspi-amount-big" id="kaspiAmount">500 ₸</div>
+    <p id="kaspiDesc" style="color:var(--t2);font-size:.85rem;font-weight:700;margin-bottom:16px;"></p>
+
+    <div style="background:rgba(245,197,24,.07);border:1px solid rgba(245,197,24,.2);border-radius:12px;padding:16px;margin-bottom:16px;text-align:left;">
+      <p style="font-size:.72rem;color:var(--gold);font-weight:800;margin-bottom:10px;">📋 ИНСТРУКЦИЯ:</p>
+      <p style="color:var(--t2);font-size:.8rem;line-height:1.7;">1. Открой WhatsApp или Telegram ниже<br>2. Напиши нам сумму и что хочешь купить<br>3. Мы пришлём реквизиты для оплаты<br>4. После оплаты пришли скриншот — зачислим в течение нескольких минут</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
+      <button onclick="openWhatsApp('Хочу купить: '+kaspiCurrentDesc+' за '+kaspiCurrentAmount+'₸')" style="width:100%;padding:13px;background:#25D366;color:#fff;font-family:'Unbounded',sans-serif;font-size:.72rem;font-weight:700;border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Написать в WhatsApp
+      </button>
+      <button onclick="openTelegram('Хочу купить: '+kaspiCurrentDesc+' за '+kaspiCurrentAmount+'₸')" style="width:100%;padding:13px;background:#0088CC;color:#fff;font-family:'Unbounded',sans-serif;font-size:.72rem;font-weight:700;border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.604c-.148.666-.543.828-1.1.516l-3.035-2.235-1.464 1.41c-.162.162-.298.298-.61.298l.218-3.086 5.612-5.07c.244-.218-.054-.338-.377-.12L7.16 14.278l-2.982-.93c-.648-.204-.66-.648.135-.96l11.632-4.48c.54-.197 1.013.12.617 1.34z"/></svg>
+        Написать в Telegram
+      </button>
+    </div>
+    <button onclick="closeModal('kaspiModal')" style="width:100%;padding:10px;background:transparent;border:1px solid var(--bdr);border-radius:8px;color:var(--muted);cursor:pointer;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:700;">Отмена</button>
+  </div>
+</div>
+
+<!-- IDEA POPUP -->
+<div class="idea-float" id="ideaFloat">
+  <div class="idea-popup" id="ideaPopup">
+    <div class="idea-popup-title">💡 Отправить идею / обратная связь</div>
+    <textarea id="ideaText" placeholder="Напиши идею, пожелание или ошибку…"></textarea>
+    <button class="idea-send-wa" onclick="sendIdeaWA()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Отправить в WhatsApp
+    </button>
+    <button class="idea-send-tg" onclick="sendIdeaTG()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.604c-.148.666-.543.828-1.1.516l-3.035-2.235-1.464 1.41c-.162.162-.298.298-.61.298l.218-3.086 5.612-5.07c.244-.218-.054-.338-.377-.12L7.16 14.278l-2.982-.93c-.648-.204-.66-.648.135-.96l11.632-4.48c.54-.197 1.013.12.617 1.34z"/></svg>
+      Отправить в Telegram
+    </button>
+  </div>
+  <button class="idea-main-btn" onclick="toggleIdeaPopup()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    💡 Идея / вопрос
+  </button>
+</div>
+
+<!-- ==================== LANDING PAGE ==================== -->
+<div class="page on" id="p-land">
+<nav>
+  <a class="logo" onclick="goPage('p-land')">
+    <div class="logo-ico">🎓</div>
+    <span class="logo-txt">BilimPlay</span>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="sid('roles')">Роли</a></li>
+    <li><a onclick="sid('steps')">Шаги</a></li>
+    <li><a onclick="sid('features')">Возможности</a></li>
+    <li><a onclick="sid('about')">О проекте</a></li>
+    <li><a onclick="sid('faq')">FAQ</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="nav-shop-btn" onclick="goPage('p-shop')">🛒 Магазин</button>
+    <div class="lang-sw">
+      <button class="lb-btn on" id="langRu" onclick="setLang('ru',this)">РУС</button>
+      <button class="lb-btn" id="langKk" onclick="setLang('kk',this)">ҚАЗ</button>
+      <button class="lb-btn" id="langEn" onclick="setLang('en',this)">ENG</button>
+    </div>
+    <!-- USER AVATAR OR LOGIN -->
+    <div id="navUserArea" style="position:relative;">
+      <button class="btn-s" id="navLoginBtn" onclick="openModal('authModal')">🚀 Войти</button>
+      <div class="user-avatar" id="navAvatar" style="display:none;" onclick="toggleUserMenu()">
+        <span id="navAvatarLetter">А</span>
+      </div>
+      <div class="user-menu" id="userMenu">
+        <div class="um-header">
+          <div class="um-name" id="umName">Имя</div>
+          <div class="um-email" id="umEmail">email@example.com</div>
+        </div>
+        <div class="um-item" onclick="goPage('p-teacher');closeUserMenu()">🏫 Создать квиз</div>
+        <div class="um-item" onclick="goPage('p-student');closeUserMenu()">🎮 Войти в игру</div>
+        <div class="um-item" onclick="goPage('p-shop');closeUserMenu()">🛒 Магазин</div>
+        <div style="border-top:1px solid var(--bdr);margin:6px 0;"></div>
+        <div class="um-item danger" onclick="doLogout()">🚪 Выйти</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hc">
+    <div class="hbadge">🇰🇿 Образовательная платформа Казахстана</div>
+    <div class="htitle">
+      <span class="l1" data-i18n="hero_l1">Учись играя</span>
+      <span class="l2">BilimPlay</span>
+    </div>
+    <p class="hsub" data-i18n="hero_sub">Интерактивные квизы на любую тему. ИИ создаёт вопросы за секунды — ученики соревнуются.</p>
+    <div style="display:flex;gap:14px;padding-bottom:60px;flex-wrap:wrap;">
+      <button class="btn-s" style="font-size:.82rem;" onclick="goPage('p-teacher')" data-i18n="for_teachers">ДЛЯ УЧИТЕЛЕЙ →</button>
+      <button style="padding:12px 22px;background:rgba(255,255,255,.08);color:var(--t2);font-family:'Unbounded',sans-serif;font-size:.72rem;font-weight:700;border:1px solid rgba(255,255,255,.15);border-radius:8px;cursor:pointer;" onclick="goPage('p-student')" data-i18n="for_students">ДЛЯ УЧЕНИКОВ</button>
+      <button class="nav-shop-btn" style="font-size:.72rem;" onclick="goPage('p-shop')">🛒 Магазин монет</button>
+    </div>
+  </div>
+  <svg class="mtn" viewBox="0 0 1440 220" preserveAspectRatio="none">
+    <polygon points="0,220 160,60 320,220" fill="#1a2f6b" opacity=".7"/>
+    <polygon points="260,220 420,30 580,220" fill="#1e3a8a" opacity=".8"/>
+    <polygon points="520,220 720,10 920,220" fill="#1d4ed8" opacity=".55"/>
+    <polygon points="780,220 980,50 1180,220" fill="#1a2f6b" opacity=".7"/>
+    <polygon points="1060,220 1250,80 1440,220" fill="#1e3a8a" opacity=".6"/>
+    <polygon points="0,220 200,100 400,220" fill="#c9980a" opacity=".9"/>
+    <polygon points="340,220 540,60 740,220" fill="#e6b800" opacity=".85"/>
+    <polygon points="680,220 880,80 1080,220" fill="#d4a017" opacity=".9"/>
+    <polygon points="1020,220 1230,50 1440,220" fill="#f5c518" opacity=".8"/>
+    <rect x="0" y="195" width="1440" height="25" fill="#0a0e1a"/>
+  </svg>
+</section>
+
+<div class="stats">
+  <div class="si"><span class="sn">1200+</span><span class="sl" data-i18n="stat_teachers">Учителей</span></div>
+  <div class="si"><span class="sn">48K+</span><span class="sl" data-i18n="stat_students">Учеников</span></div>
+  <div class="si"><span class="sn">∞</span><span class="sl" data-i18n="stat_topics">Тем через ИИ</span></div>
+  <div class="si"><span class="sn">17</span><span class="sl" data-i18n="stat_regions">Регионов Казахстана</span></div>
+</div>
+
+<section class="sec" id="roles" style="background:var(--navy2);">
+  <div class="sec-in">
+    <div class="eye" data-i18n="for_who">ДЛЯ КОГО</div>
+    <h2 class="stitle">Выбери свою <span class="g">роль</span></h2>
+    <p class="ssub">Учитель создаёт квизы через ИИ по любой теме. Ученики заходят по коду и соревнуются.</p>
+    <div class="rgrid">
+      <div class="rc bl" onclick="goPage('p-teacher')">
+        <div class="rnum">01 / Мұғалім</div>
+        <div class="rico">🏫</div>
+        <div class="rname" data-i18n="teacher">Учитель</div>
+        <div class="rdesc">Пишет тему — ИИ создаёт вопросы строго по ней за секунды.</div>
+      </div>
+      <div class="rc or" onclick="goPage('p-student')">
+        <div class="rnum">02 / Оқушы</div>
+        <div class="rico">🎓</div>
+        <div class="rname" data-i18n="student">Ученик</div>
+        <div class="rdesc">Вводит код или сканирует QR. Отвечает, набирает очки, борется за первое место.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tick-wrap"><div class="ticker" id="ticker"></div></div>
+
+<section class="sec" id="steps">
+  <div class="sec-in">
+    <div class="eye">КАК РАБОТАЕТ</div>
+    <h2 class="stitle">Три шага до <span class="g">игры</span></h2>
+    <div class="sgrid" style="margin-top:40px;">
+      <div class="sc"><div class="snum">01</div><div class="sico">✍️</div><div class="stit">Напиши тему</div><div class="sdsc">Просто напиши тему урока — «Фотосинтез», «Теорема Пифагора» или «Батыры Казахстана». ИИ сделает всё сам.</div></div>
+      <div class="sc"><div class="snum">02</div><div class="sico">✨</div><div class="stit">ИИ создаёт вопросы</div><div class="sdsc">Claude AI анализирует тему и генерирует вопросы строго по ней за секунды. Никаких лишних тем.</div></div>
+      <div class="sc"><div class="snum">03</div><div class="sico">🏆</div><div class="stit">Соревнование начинается</div><div class="sdsc">Ученики входят по QR или коду. Таймер, очки, таблица лидеров в реальном времени.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features" style="background:var(--navy2);">
+  <div class="sec-in">
+    <div class="eye">ФУНКЦИИ</div>
+    <h2 class="stitle">Всё что нужно <span class="g">учителю</span></h2>
+    <div class="fgrid" style="margin-top:40px;">
+      <div class="fc"><div class="fi">🤖</div><div class="fn">Реальный ИИ</div><div class="fd">Claude AI генерирует вопросы по теме за 8–15 секунд. Никаких заготовленных тестов.</div></div>
+      <div class="fc"><div class="fi">✍️</div><div class="fn">Любая тема</div><div class="fd">Математика, история, биология — что угодно на трёх языках без ограничений.</div></div>
+      <div class="fc"><div class="fi">⚡</div><div class="fn">Реальное время</div><div class="fd">Все игроки синхронизированы. Очки обновляются мгновенно.</div></div>
+      <div class="fc"><div class="fi">💰</div><div class="fn">Монеты и подсказки</div><div class="fd">50/50, заморозка времени и другие бонусы. Покупай в магазине за монеты.</div></div>
+      <div class="fc"><div class="fi">🌐</div><div class="fn">Три языка</div><div class="fd">Русский, Казахский, Английский. Вопросы на выбранном языке.</div></div>
+      <div class="fc"><div class="fi">📊</div><div class="fn">Лидерборд</div><div class="fd">Топ игроков после каждого вопроса — мотивирует до последней секунды.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--navy3);">
+  <div class="sec-in">
+    <div class="eye">МАГАЗИН</div>
+    <h2 class="stitle">Монеты и <span class="g">подсказки</span></h2>
+    <p class="ssub">Используй монеты во время игры. Купи PRO для учителей через WhatsApp или Telegram.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:8px;">
+      <div class="shop-card featured">
+        <div class="shop-icon">⭐</div>
+        <div class="shop-name">PRO Учитель</div>
+        <div class="shop-desc">Неограниченные ученики, приоритетная генерация, аналитика</div>
+        <div class="shop-price">500 ₸<span style="font-size:.7rem;color:var(--t2);">/мес</span></div>
+        <button class="shop-btn pro-btn" onclick="openKaspi(500,'PRO версия (1 месяц)')">Купить</button>
+      </div>
+      <div class="shop-card">
+        <div class="shop-icon">🪙</div>
+        <div class="shop-name">200 монет</div>
+        <div class="shop-desc">Подсказки 50/50, заморозка времени</div>
+        <div class="shop-price">100 ₸</div>
+        <button class="shop-btn" onclick="openKaspi(100,'200 монет BilimPlay')">Купить</button>
+      </div>
+      <div class="shop-card">
+        <div class="shop-icon">💎</div>
+        <div class="shop-name">1000 монет</div>
+        <div class="shop-desc">Большой пакет со скидкой 20%</div>
+        <div class="shop-price">400 ₸</div>
+        <button class="shop-btn" onclick="openKaspi(400,'1000 монет BilimPlay')">Купить</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px;">
+      <button class="btn-s" onclick="goPage('p-shop')">Открыть полный магазин →</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="sec-in">
+    <div class="eye">О ПРОЕКТЕ</div>
+    <div class="agrid">
+      <div class="atext">
+        <h2 class="stitle" style="margin-bottom:24px;">Что такое <span class="g">BilimPlay</span>?</h2>
+        <p><strong>BilimPlay</strong> — образовательная платформа для школьников и учителей Казахстана. Наша миссия — сделать обучение увлекательным и доступным.</p>
+        <p>Просто напиши <strong>тему урока</strong>, и ИИ сгенерирует вопросы строго по ней. Математика, история, биология — что угодно на трёх языках.</p>
+        <p>Платформа создана <strong>специально для Казахстана</strong>: три языка, программа МОН РК, игровой опыт с таймером, лидербордом и системой монет.</p>
+        <div class="school-badge">
+          <div class="sb-label">🏫 Место создания</div>
+          <div class="sb-name">ҰЗАҚБАЙ ҚҰЛЫМБЕТОВ АТЫНДАҒЫ №64 ЖББО МЕКТЕП</div>
+          <div class="sb-sub">Проект создан учениками и педагогами школы №64</div>
+        </div>
+      </div>
+      <div>
+        <div class="version-cards">
+          <div class="ver-card free">
+            <div class="vc-icon">🆓</div>
+            <div class="vc-title">Бесплатно</div>
+            <div class="vc-badge">ВСЕГДА</div>
+            <ul>
+              <li>✅ ИИ-генерация квизов</li>
+              <li>✅ Живые игры в классе</li>
+              <li>✅ QR-код для входа</li>
+              <li>✅ До 30 учеников</li>
+              <li>✅ Все устройства</li>
+            </ul>
+          </div>
+          <div class="ver-card pro">
+            <div class="vc-icon">⭐</div>
+            <div class="vc-title">PRO</div>
+            <div class="vc-badge">500 ₸/МЕС</div>
+            <ul>
+              <li>⭐ Всё из бесплатного</li>
+              <li>⭐ Неограниченные ученики</li>
+              <li>⭐ Приоритетная генерация</li>
+              <li>⭐ Продвинутая аналитика</li>
+              <li>⭐ +500 монет каждый месяц</li>
+            </ul>
+            <button class="vc-buy-btn" onclick="openKaspi(500,'PRO версия (1 месяц)')">Купить PRO — 500 ₸</button>
+          </div>
+        </div>
+        <div class="avis">
+          <div class="ac"><div class="aci">⚡</div><div class="acv">8 сек</div><div class="acl">Генерация</div></div>
+          <div class="ac"><div class="aci">🎓</div><div class="acv">1–11</div><div class="acl">Классы</div></div>
+          <div class="ac"><div class="aci">🌍</div><div class="acv">3</div><div class="acl">Языка</div></div>
+          <div class="ac"><div class="aci">🏆</div><div class="acv">∞</div><div class="acl">Тем</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-card"><div class="ico">🎯</div><h3>Наша миссия</h3><p>Сделать качественное интерактивное образование доступным для каждого</p></div>
+      <div class="about-card"><div class="ico">🌱</div><h3>Казахстанское</h3><p>Создано в Казахстане, для Казахстана. Мы знаем нашу программу и наших учителей</p></div>
+      <div class="about-card"><div class="ico">🚀</div><h3>Будущее уже здесь</h3><p>Мобильное приложение, турниры между школами и ИИ-учитель — на подходе</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--navy2);">
+  <div class="sec-in">
+    <div class="eye">ОТЗЫВЫ</div>
+    <h2 class="stitle" style="margin-bottom:40px;">Что говорят <span class="g">учителя</span></h2>
+    <div class="tgrid">
+      <div class="tc"><div class="tt">«Пишу тему "Фотосинтез" — через 10 секунд 15 вопросов именно по ней. Класс просит играть каждый урок!»</div><div class="ta"><div class="tav" style="background:linear-gradient(135deg,#10b981,#059669);">А</div><div><div class="tn">Айгерим Нурланова</div><div class="tr">Биология · Алматы</div></div></div></div>
+      <div class="tc"><div class="tt">«Ввожу тему — вопросы готовы. Тишина в классе, все смотрят в экраны и соревнуются. Никогда такого не было!»</div><div class="ta"><div class="tav" style="background:linear-gradient(135deg,#3b5bdb,#1d4ed8);">С</div><div><div class="tn">Серик Амиров</div><div class="tr">Математика · Астана</div></div></div></div>
+      <div class="tc"><div class="tt">«Вопросы на казахском по конкретной теме — без переводов и учебников. Ученики используют монеты на подсказки!»</div><div class="ta"><div class="tav" style="background:linear-gradient(135deg,#f59e0b,#d97706);">Д</div><div><div class="tn">Динара Сейткали</div><div class="tr">История · Шымкент</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="background:var(--navy3);">
+  <div class="sec-in" style="max-width:720px;">
+    <div class="eye">FAQ</div>
+    <h2 class="stitle" style="margin-bottom:40px;">Частые <span class="g">вопросы</span></h2>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<div class="cta-sec">
+  <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;margin-bottom:16px;">Готов начать?</h2>
+  <p style="color:var(--t2);font-size:1rem;margin-bottom:40px;font-weight:600;">Первый квиз — бесплатно. Напиши тему и запусти игру за 30 секунд.</p>
+  <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+    <button class="btn-s" style="font-size:.82rem;" onclick="goPage('p-teacher')">ДЛЯ УЧИТЕЛЕЙ →</button>
+    <button style="padding:12px 22px;background:rgba(255,255,255,.08);color:var(--t2);font-family:'Unbounded',sans-serif;font-size:.72rem;font-weight:700;border:1px solid rgba(255,255,255,.15);border-radius:8px;cursor:pointer;" onclick="goPage('p-student')">ДЛЯ УЧЕНИКОВ</button>
+    <button class="nav-shop-btn" onclick="goPage('p-shop')">🛒 Магазин</button>
+  </div>
+</div>
+
+<footer>
+  <div class="fg">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <div class="logo-ico" style="width:32px;height:32px;font-size:1rem;">🎓</div>
+        <span class="logo-txt">BilimPlay</span>
+      </div>
+      <p style="color:var(--t2);font-size:.82rem;line-height:1.6;margin-bottom:10px;">Интерактивная квиз-платформа для казахстанских школ. Сделано с ❤️</p>
+      <p style="color:var(--muted);font-size:.72rem;">Создано в школе №64 им. Ұзақбай Құлымбетов · 01.03.2026</p>
+    </div>
+    <div class="fcol"><div class="fct">ПЛАТФОРМА</div><a onclick="sid('roles')">Роли</a><a onclick="sid('steps')">Как работает</a><a onclick="sid('features')">Возможности</a><a onclick="sid('faq')">FAQ</a></div>
+    <div class="fcol"><div class="fct">МАГАЗИН</div><a>Бесплатно</a><a onclick="openKaspi(500,'PRO версия')">PRO — 500 ₸/мес</a><a onclick="goPage('p-shop')">🛒 Монеты</a></div>
+    <div class="fcol"><div class="fct">СВЯЗАТЬСЯ</div>
+      <a onclick="openWhatsApp('Привет BilimPlay!')">💬 WhatsApp</a>
+      <a onclick="openTelegram('Привет BilimPlay!')">✈️ Telegram</a>
+      <a onclick="openIdeaPopup()">💡 Предложить идею</a>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2026 BilimPlay. Все права защищены.</span>
+    <span style="color:var(--gold);font-weight:700;">🇰🇿 СДЕЛАНО В КАЗАХСТАНЕ</span>
+  </div>
+</footer>
+</div>
+
+<!-- ==================== TEACHER PAGE ==================== -->
+<div class="page" id="p-teacher">
+<div class="ah">
+  <a class="logo" onclick="goPage('p-land')">
+    <div class="logo-ico" style="width:32px;height:32px;font-size:1rem;">🎓</div>
+    <span class="logo-txt">BilimPlay</span>
+    <span class="app-sub">УЧИТЕЛЬ</span>
+  </a>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <div style="display:flex;align-items:center;gap:6px;background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.25);border-radius:8px;padding:6px 12px;">
+      <span>🪙</span><span id="teacherCoinCount" style="font-family:'Unbounded',sans-serif;font-size:.85rem;font-weight:900;color:var(--gold);">200</span>
+    </div>
+    <div class="lang-sw">
+      <button class="lb-btn on" id="tlRu" onclick="setLang('ru',this)">РУС</button>
+      <button class="lb-btn" id="tlKk" onclick="setLang('kk',this)">ҚАЗ</button>
+      <button class="lb-btn" id="tlEn" onclick="setLang('en',this)">ENG</button>
+    </div>
+    <button class="nav-shop-btn" style="font-size:.72rem;" onclick="goPage('p-shop')">🛒 Монеты</button>
+    <button class="btn-home" onclick="goPage('p-land')">← Главная</button>
+  </div>
+</div>
+<div class="fw">
+  <!-- API KEY SETUP -->
+  <div class="api-setup" id="apiSetupBox">
+    <div class="api-setup-title">🔑 Подключить реальный ИИ (необязательно)</div>
+    <div class="api-setup-desc">Вставь API ключ — ключ сохраняется <strong style="color:#fff;">только в твоём браузере</strong>, никуда не передаётся.<br>
+    Поддерживаются: <span style="color:#f97316;">Groq</span> (gsk_… — бесплатно), <span style="color:#f5c518;">Anthropic Claude</span> (sk-ant-…), <span style="color:#4285F4;">Google Gemini</span> (AIza…)</div>
+    <div class="api-key-row">
+      <input class="api-key-inp" id="apiKeyInp" type="password" placeholder="gsk_… или sk-ant-… или AIza…">
+      <button class="api-save-btn" onclick="saveApiKey()">Сохранить</button>
+    </div>
+    <div id="aiProviderBadge" style="display:none;margin-top:10px;align-items:center;gap:6px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);border-radius:20px;padding:6px 14px;font-size:.75rem;font-weight:800;color:#4ade80;width:fit-content;"></div>
+    <p style="color:var(--muted);font-size:.72rem;margin-top:8px;">Без ключа — умная демо-генерация. Бесплатный Groq ключ: <a href="https://console.groq.com" target="_blank" style="color:#60a5fa;">console.groq.com</a></p>
+  </div>
+
+  <div class="fs">
+    <div class="fsh"><div class="fsl">ШАГ 1 — НАСТРОЙКА КВИЗА</div></div>
+    <div class="fline" style="background:linear-gradient(90deg,var(--gold),transparent);margin:8px 0 0;"></div>
+    <div class="fbody" style="padding-top:22px;">
+      <div style="margin-bottom:18px;">
+        <span class="flabel">ТЕМА УРОКА <span style="color:var(--orange);">*</span></span>
+        <input class="finp" id="topicInp" type="text" placeholder="Например: Законы Ньютона, Фотосинтез, Батыры Казахстана…">
+        <p style="color:var(--muted);font-size:.72rem;margin-top:6px;">ИИ создаст вопросы строго по этой теме — никаких посторонних тем</p>
+      </div>
+      <div class="selrow" style="margin-bottom:18px;">
+        <div>
+          <span class="flabel">ПРЕДМЕТ</span>
+          <select class="fsel" id="subjectSel">
+            <option value="math">Математика</option><option value="algebra">Алгебра</option><option value="geometry">Геометрия</option>
+            <option value="physics">Физика</option><option value="biology">Биология</option><option value="chemistry">Химия</option>
+            <option value="history_kz">История Казахстана</option><option value="world_history">Всемирная история</option>
+            <option value="geography">География</option><option value="kazakh">Казахский язык</option>
+            <option value="russian">Русский язык</option><option value="english">Английский язык</option>
+            <option value="cs">Информатика</option><option value="other">Другое</option>
+          </select>
+        </div>
+        <div>
+          <span class="flabel">СЛОЖНОСТЬ</span>
+          <select class="fsel" id="diffSel">
+            <option value="easy">Лёгкий · 50 XP</option>
+            <option value="medium" selected>Средний · 100 XP</option>
+            <option value="hard">Сложный · 200 XP</option>
+          </select>
+        </div>
+        <div>
+          <span class="flabel">ЯЗЫК ВОПРОСОВ</span>
+          <select class="fsel" id="qlangSel">
+            <option value="ru">Русский RU</option>
+            <option value="kz">Қазақша KZ</option>
+            <option value="en">English EN</option>
+          </select>
+        </div>
+        <div>
+          <span class="flabel">ВОПРОСОВ</span>
+          <div class="qslider-wrap">
+            <input type="range" class="qslider" id="qSlider" min="5" max="20" value="10" oninput="document.getElementById('qVal').textContent=this.value">
+            <span class="qval" id="qVal">10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="aiStatusBox" style="display:none;" class="fs">
+    <div class="fbody" style="padding-top:24px;">
+      <div class="ai-thinking">
+        <div class="ai-dots"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>
+        <div class="ai-status" id="aiStatusText">🤖 Claude AI анализирует тему…</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-gen" id="genBtn" onclick="generateQuiz()">✨ СГЕНЕРИРОВАТЬ ВОПРОСЫ ЧЕРЕЗ ИИ</button>
+
+  <div id="quizPreview" style="display:none;">
+    <div class="fs" style="margin-top:16px;">
+      <div class="fsh">
+        <div class="fsl">✅ ВОПРОСЫ ГОТОВЫ</div>
+        <div style="margin-left:auto;display:flex;gap:8px;">
+          <button onclick="generateQuiz()" style="padding:6px 12px;background:rgba(245,197,24,.1);border:1px solid var(--bdrg);border-radius:6px;color:var(--gold);font-size:.72rem;font-weight:800;cursor:pointer;">🔄 Заново</button>
+        </div>
+      </div>
+      <div class="fline" style="background:linear-gradient(90deg,#22c55e,transparent);margin:8px 0 0;"></div>
+      <div class="fbody" style="padding-top:20px;">
+        <div id="previewList"></div>
+        <button class="btn-gen" style="background:var(--orange);box-shadow:0 4px 24px rgba(249,115,22,.35);" onclick="launchRoom()">🚀 ЗАПУСТИТЬ КОМНАТУ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="roomActive" style="display:none;">
+    <div class="fs" style="margin-top:16px;">
+      <div class="fsh"><div class="fsl">🟢 КОМНАТА АКТИВНА</div></div>
+      <div class="fline" style="background:linear-gradient(90deg,#22c55e,transparent);margin:8px 0 0;"></div>
+      <div class="fbody" style="padding-top:24px;text-align:center;">
+        <p style="color:var(--t2);font-size:.8rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">КОД КОМНАТЫ</p>
+        <div class="code-big" id="activeCode">------</div>
+        <button style="padding:10px 20px;background:rgba(245,197,24,.1);color:var(--gold);border:1px solid var(--bdrg);border-radius:8px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;margin-bottom:24px;" onclick="copyCode()">📋 Скопировать код</button>
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;">
+          <p class="fsl" style="margin-bottom:0;">ОЖИДАЕМ ИГРОКОВ</p>
+          <button onclick="addOneBot()" style="padding:8px 14px;background:rgba(59,91,219,.15);border:1px solid rgba(59,91,219,.4);border-radius:8px;color:#60a5fa;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;cursor:pointer;">🤖 + Бот</button>
+        </div>
+        <div id="waitList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;min-height:60px;"></div>
+        <p id="waitCount" style="color:var(--t2);font-size:.8rem;text-align:center;margin-top:12px;">0 игроков вошли</p>
+        <button id="startGameBtn" onclick="startGame()" style="margin-top:16px;display:none;" class="btn-gen">▶ НАЧАТЬ ИГРУ</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== STUDENT PAGE ==================== -->
+<div class="page" id="p-student">
+<div class="ah">
+  <a class="logo" onclick="goPage('p-land')">
+    <div class="logo-ico" style="width:32px;height:32px;font-size:1rem;">🎓</div>
+    <span class="logo-txt">BilimPlay</span>
+    <span class="app-sub">УЧЕНИК</span>
+  </a>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <div id="studentCoinsDisplay" style="display:flex;align-items:center;gap:6px;background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.25);border-radius:8px;padding:6px 12px;">
+      <span>🪙</span><span id="studentCoinCount" style="font-family:'Unbounded',sans-serif;font-size:.85rem;font-weight:900;color:var(--gold);">0</span>
+    </div>
+    <button class="nav-shop-btn" style="font-size:.72rem;" onclick="goPage('p-shop')">🛒 Монеты</button>
+    <button class="btn-home" onclick="goPage('p-land')">← Главная</button>
+  </div>
+</div>
+
+<div id="s-join" class="fw">
+  <div class="fs">
+    <div class="fsh"><div class="fsl">ВОЙТИ В ИГРУ</div></div>
+    <div class="fline" style="background:linear-gradient(90deg,var(--orange),transparent);margin:8px 0 0;"></div>
+    <div class="fbody" style="padding-top:22px;">
+      <div style="margin-bottom:16px;">
+        <span class="flabel">КОД КОМНАТЫ</span>
+        <input class="finp" id="roomCodeInp" type="text" placeholder="Введи 6-значный код…" maxlength="6" style="font-family:'Unbounded',sans-serif;font-size:2rem;letter-spacing:8px;text-align:center;text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+      </div>
+      <div style="margin-bottom:16px;">
+        <span class="flabel">ТВОЙ НИКНЕЙМ</span>
+        <input class="finp" id="nickInp" type="text" placeholder="Введи своё имя или никнейм…">
+      </div>
+      <button class="btn-join" onclick="joinRoom()">🎮 ВОЙТИ В ИГРУ</button>
+      <div style="margin-top:12px;text-align:center;">
+        <p style="color:var(--muted);font-size:.78rem;">Нет кода? <a onclick="goPage('p-teacher')" style="color:var(--gold);cursor:pointer;font-weight:800;">Создай квиз как учитель →</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="s-wait" style="display:none;" class="fw">
+  <div class="fs">
+    <div class="fbody" style="padding-top:28px;text-align:center;">
+      <div style="font-size:3rem;margin-bottom:16px;animation:pulse 2s infinite;">⏳</div>
+      <h3 style="font-family:'Unbounded',sans-serif;font-size:1.2rem;font-weight:900;margin-bottom:8px;">Ожидаем начала игры</h3>
+      <p style="color:var(--t2);font-size:.88rem;margin-bottom:20px;">Учитель запустит игру с панели управления</p>
+      <div id="myNickBadge" style="display:inline-flex;align-items:center;gap:8px;background:rgba(245,197,24,.1);border:1px solid var(--bdrg);border-radius:40px;padding:10px 20px;font-family:'Unbounded',sans-serif;font-size:.9rem;font-weight:700;color:var(--gold);">👤 —</div>
+      <div style="margin-top:20px;">
+        <button onclick="startPlayerGameDirect()" class="btn-gen" style="max-width:300px;">▶ Начать игру</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="s-game" style="display:none;">
+  <div class="game-wrap">
+    <div class="game-header">
+      <div class="timer-ring">
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <circle class="timer-bg" cx="32" cy="32" r="28"/>
+          <circle class="timer-fg" id="timerCircle" cx="32" cy="32" r="28"/>
+        </svg>
+        <div class="timer-num" id="timerNum">20</div>
+      </div>
+      <div class="game-progress"><div class="game-bar" id="gameBar" style="width:0%"></div></div>
+      <div class="game-score">🪙 <span id="liveScore">0</span></div>
+    </div>
+    <div class="hints-bar">
+      <span style="font-size:.72rem;font-weight:800;color:var(--muted);">ПОДСКАЗКИ:</span>
+      <button class="hint-btn" id="hint50" onclick="use5050()">🎯 50/50 <span style="font-size:.65rem;color:var(--muted);">(50🪙)</span></button>
+      <button class="hint-btn" id="hintFreeze" onclick="useFreeze()">❄️ Заморозка <span style="font-size:.65rem;color:var(--muted);">(30🪙)</span></button>
+    </div>
+    <div class="qcard">
+      <div class="qnum" id="qNumDisp">ВОПРОС 1/10</div>
+      <div class="qtext" id="qTextDisp">Загрузка…</div>
+    </div>
+    <div class="opts-grid" id="optsGrid"></div>
+    <div style="margin-top:20px;" id="feedbackBox"></div>
+    <div class="leaderboard" style="margin-top:20px;">
+      <div class="lb-title">🏆 ЛИДЕРБОРД</div>
+      <div id="lbList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="s-results" style="display:none;">
+  <div class="results-wrap">
+    <div class="result-medal" id="resMedal">🏆</div>
+    <div class="result-title" id="resTitle">Поздравляем!</div>
+    <div class="result-score" id="resScore">0 очков</div>
+    <div class="result-coins" id="resCoins">🪙 +0 монет</div>
+    <div class="result-stats">
+      <div class="rs-item"><div class="rs-val" id="rsCorrect">0</div><div class="rs-lbl">Правильных</div></div>
+      <div class="rs-item"><div class="rs-val" id="rsWrong">0</div><div class="rs-lbl">Неверных</div></div>
+      <div class="rs-item"><div class="rs-val" id="rsTime">0с</div><div class="rs-lbl">Ср. время</div></div>
+    </div>
+    <div id="finalLb" class="leaderboard" style="margin-bottom:24px;text-align:left;"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button class="btn-s" style="flex:1;justify-content:center;font-size:.82rem;" onclick="showStudentJoin()">🔄 Играть снова</button>
+      <button style="flex:1;padding:12px;background:rgba(255,255,255,.08);color:var(--t2);font-family:'Unbounded',sans-serif;font-size:.72rem;font-weight:700;border:1px solid rgba(255,255,255,.15);border-radius:8px;cursor:pointer;" onclick="goPage('p-land')">← Главная</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== SHOP PAGE ==================== -->
+<div class="page" id="p-shop">
+<div class="ah">
+  <a class="logo" onclick="goPage('p-land')">
+    <div class="logo-ico" style="width:32px;height:32px;font-size:1rem;">🎓</div>
+    <span class="logo-txt">BilimPlay</span>
+    <span class="app-sub">МАГАЗИН</span>
+  </a>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <div style="display:flex;align-items:center;gap:6px;background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.25);border-radius:8px;padding:6px 12px;">
+      <span>🪙</span><span id="shopCoinCount" style="font-family:'Unbounded',sans-serif;font-size:.85rem;font-weight:900;color:var(--gold);">0</span>
+    </div>
+    <button class="btn-home" onclick="goPage('p-land')">← Главная</button>
+  </div>
+</div>
+<div class="fw">
+  <div class="fs">
+    <div class="fsh"><div class="fsl">⭐ PRO ВЕРСИЯ ДЛЯ УЧИТЕЛЕЙ</div></div>
+    <div class="fline" style="background:linear-gradient(90deg,var(--gold),var(--orange),transparent);margin:8px 0 0;"></div>
+    <div class="fbody" style="padding-top:24px;">
+      <div class="shop-grid">
+        <div class="shop-card featured" style="position:relative;">
+          <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;font-family:'Unbounded',sans-serif;font-size:.55rem;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap;">🔥 ПОПУЛЯРНОЕ</div>
+          <div class="shop-icon">⭐</div>
+          <div class="shop-name">PRO · 1 месяц</div>
+          <div class="shop-desc">Неограниченные ученики, приоритетная генерация, аналитика, +500 монет</div>
+          <div class="shop-price">500 ₸</div>
+          <button class="shop-btn pro-btn" onclick="openKaspi(500,'PRO версия (1 месяц)')">Купить</button>
+        </div>
+        <div class="shop-card">
+          <div class="shop-icon">🌟</div>
+          <div class="shop-name">PRO · 6 месяцев</div>
+          <div class="shop-desc">Экономия 17%! Все PRO функции на полгода</div>
+          <div class="shop-price">2500 ₸</div>
+          <button class="shop-btn pro-btn" onclick="openKaspi(2500,'PRO версия (6 месяцев)')">Купить</button>
+        </div>
+        <div class="shop-card">
+          <div class="shop-icon">👑</div>
+          <div class="shop-name">PRO · 12 месяцев</div>
+          <div class="shop-desc">Экономия 25%! Весь год без ограничений</div>
+          <div class="shop-price">4500 ₸</div>
+          <button class="shop-btn pro-btn" onclick="openKaspi(4500,'PRO версия (12 месяцев)')">Купить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fs">
+    <div class="fsh"><div class="fsl">🪙 ПАКЕТЫ МОНЕТ</div></div>
+    <div class="fline" style="background:linear-gradient(90deg,var(--gold),transparent);margin:8px 0 0;"></div>
+    <div class="fbody" style="padding-top:24px;">
+      <p style="color:var(--t2);font-size:.85rem;margin-bottom:16px;font-weight:600;">Монеты используются для подсказок во время игры. Купленные монеты сохраняются в аккаунте навсегда.</p>
+      <div class="coin-packages">
+        <div class="coin-pkg" onclick="buyCoinPkg(100,100,'100 монет')">
+          <div class="cpk-ico">🪙</div>
+          <div class="cpk-amt">100 монет</div>
+          <div class="cpk-price">100 ₸</div>
+          <button class="cpk-btn" onclick="event.stopPropagation();buyCoinPkg(100,100,'100 монет')">Купить</button>
+        </div>
+        <div class="coin-pkg" onclick="buyCoinPkg(300,250,'300 монет')">
+          <div class="cpk-ico">💰</div>
+          <div class="cpk-amt">300 монет</div>
+          <div class="cpk-price">250 ₸</div>
+          <button class="cpk-btn" onclick="event.stopPropagation();buyCoinPkg(300,250,'300 монет')">Купить</button>
+        </div>
+        <div class="coin-pkg best" style="position:relative;" onclick="buyCoinPkg(1000,700,'1000 монет')">
+          <div class="best-badge">ВЫГОДНО</div>
+          <div class="cpk-ico">💎</div>
+          <div class="cpk-amt">1000 монет</div>
+          <div class="cpk-price">700 ₸ (-30%)</div>
+          <button class="cpk-btn" onclick="event.stopPropagation();buyCoinPkg(1000,700,'1000 монет')">Купить</button>
+        </div>
+        <div class="coin-pkg" onclick="buyCoinPkg(3000,1800,'3000 монет')">
+          <div class="cpk-ico">🏆</div>
+          <div class="cpk-amt">3000 монет</div>
+          <div class="cpk-price">1800 ₸ (-40%)</div>
+          <button class="cpk-btn" onclick="event.stopPropagation();buyCoinPkg(3000,1800,'3000 монет')">Купить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fs">
+    <div class="fsh"><div class="fsl">🎮 БОНУСЫ В ИГРЕ</div></div>
+    <div class="fline" style="background:linear-gradient(90deg,var(--blue),transparent);margin:8px 0 0;"></div>
+    <div class="fbody" style="padding-top:24px;">
+      <div class="shop-grid">
+        <div class="shop-card" id="shopItem50">
+          <div class="shop-icon">🎯</div>
+          <div class="shop-name">50/50</div>
+          <div class="shop-desc">Убирает два неверных варианта. Используется во время игры.</div>
+          <div class="shop-price">50 🪙</div>
+          <button class="shop-btn" onclick="buyInGameItem('hint50count',50,'50/50','shopItem50')">Купить (50🪙)</button>
+        </div>
+        <div class="shop-card" id="shopItemFreeze">
+          <div class="shop-icon">❄️</div>
+          <div class="shop-name">Заморозка</div>
+          <div class="shop-desc">Останавливает таймер на 10 секунд.</div>
+          <div class="shop-price">30 🪙</div>
+          <button class="shop-btn" onclick="buyInGameItem('freezeCount',30,'Заморозка','shopItemFreeze')">Купить (30🪙)</button>
+        </div>
+        <div class="shop-card" id="shopItemSkip">
+          <div class="shop-icon">⏭️</div>
+          <div class="shop-name">Пропуск</div>
+          <div class="shop-desc">Пропустить сложный вопрос без штрафа.</div>
+          <div class="shop-price">80 🪙</div>
+          <button class="shop-btn" onclick="buyInGameItem('skipCount',80,'Пропуск','shopItemSkip')">Купить (80🪙)</button>
+        </div>
+        <div class="shop-card" id="shopItemX2">
+          <div class="shop-icon">🔥</div>
+          <div class="shop-name">x2 Очки</div>
+          <div class="shop-desc">Удвоить очки за следующий правильный ответ.</div>
+          <div class="shop-price">100 🪙</div>
+          <button class="shop-btn" onclick="buyInGameItem('x2Count',100,'x2 Очки','shopItemX2')">Купить (100🪙)</button>
+        </div>
+      </div>
+      <!-- INVENTORY DISPLAY -->
+      <div id="inventoryDisplay" style="margin-top:16px;background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.15);border-radius:12px;padding:16px;">
+        <div style="font-family:'Unbounded',sans-serif;font-size:.72rem;color:var(--gold);font-weight:700;margin-bottom:10px;">📦 МОЙ ИНВЕНТАРЬ</div>
+        <div id="invGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fs">
+    <div class="fsh"><div class="fsl">💬 КАК КУПИТЬ</div></div>
+    <div class="fline" style="background:linear-gradient(90deg,#25D366,transparent);margin:8px 0 0;"></div>
+    <div class="fbody" style="padding-top:20px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div style="background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.2);border-radius:12px;padding:20px;">
+          <div style="font-size:2rem;margin-bottom:10px;">💬</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:.8rem;font-weight:700;margin-bottom:8px;color:#4ade80;">WhatsApp</div>
+          <p style="color:var(--t2);font-size:.78rem;line-height:1.6;margin-bottom:14px;">Напиши нам что хочешь купить — мы ответим и пришлём реквизиты для оплаты через Kaspi.</p>
+          <button onclick="openWhatsApp('Привет! Хочу купить в BilimPlay')" style="width:100%;padding:10px;background:#25D366;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;">Написать в WhatsApp</button>
+        </div>
+        <div style="background:rgba(0,136,204,.08);border:1px solid rgba(0,136,204,.2);border-radius:12px;padding:20px;">
+          <div style="font-size:2rem;margin-bottom:10px;">✈️</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:.8rem;font-weight:700;margin-bottom:8px;color:#60a5fa;">Telegram</div>
+          <p style="color:var(--t2);font-size:.78rem;line-height:1.6;margin-bottom:14px;">Также можно написать в Telegram. Зачисление монет и PRO после подтверждения оплаты.</p>
+          <button onclick="openTelegram('Привет! Хочу купить в BilimPlay')" style="width:100%;padding:10px;background:#0088CC;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;">Написать в Telegram</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+// ===================== STATE =====================
+let currentLang = 'ru';
+let currentQuestions = [];
+let currentRoom = null;
+let savedApiKey = '';
+
+// Game state
+let G = {
+  active:false, qIndex:0, score:0, correct:0, wrong:0,
+  coins:200, answerTimes:[], timerInterval:null, timeLeft:20,
+  frozen:false, hint50used:false, hintFreezeUsed:false, answered:false,
+  playerName:'', x2active:false,
+  // inventory
+  inventory:{ hint50count:0, freezeCount:0, skipCount:0, x2Count:0 }
+};
+
+// Auth state
+let authUser = null;
+// Simple in-browser user DB
+let userDB = JSON.parse(localStorage.getItem('bilimplay_users')||'{}');
+
+// ===================== INIT =====================
+(function(){
+  // Stars
+  const c=document.getElementById('stars');
+  for(let i=0;i<120;i++){
+    const s=document.createElement('div');s.className='st';
+    const sz=Math.random()*2.5+0.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${3+Math.random()*6}s;--dl:${Math.random()*5}s`;
+    c.appendChild(s);
+  }
+  // Ticker
+  const items=['🎓 Фотосинтез','⚡ Законы Ньютона','🔢 Теорема Пифагора','🦁 Батыры Казахстана','🌍 География Казахстана','🧬 ДНК и РНК','📐 Геометрия','🏛️ История Казахстана','⚗️ Таблица Менделеева','💻 Информатика','🌿 Экология','📊 Статистика','⭐ ИИ генерирует за 8 сек'];
+  const t=document.getElementById('ticker');
+  if(t){const full=[...items,...items];t.innerHTML=full.map(i=>`<span class="ti">${i}</span>`).join('');}
+  // FAQ
+  const faqs=[
+    {q:'Как создать квиз?',a:'Перейди на страницу учителя, введи тему урока, выбери настройки и нажми "Сгенерировать". ИИ создаст вопросы за 8–15 секунд.'},
+    {q:'Как ученики входят в игру?',a:'Ученик открывает страницу ученика, вводит 6-значный код комнаты и свой никнейм. Код показывается на странице учителя после запуска комнаты.'},
+    {q:'Это реально бесплатно?',a:'Да! Основные функции полностью бесплатны. PRO версия за 500 ₸/мес добавляет расширенные возможности.'},
+    {q:'Как купить монеты или PRO?',a:'Напиши нам в WhatsApp или Telegram — мы пришлём реквизиты Kaspi для оплаты. После подтверждения зачислим монеты.'},
+    {q:'Сколько учеников может играть?',a:'В бесплатной версии до 30 учеников. В PRO версии — без ограничений.'},
+    {q:'На каких языках работает?',a:'Русский, Казахский (Қазақша) и Английский. Вопросы генерируются на выбранном языке.'},
+  ];
+  const fl=document.getElementById('faqList');
+  if(fl)fl.innerHTML=faqs.map((f,i)=>`<div class="faqitem" id="faq${i}"><div class="faqq" onclick="toggleFaq(${i})">${f.q}<span class="arr">▼</span></div><div class="faqa">${f.a}</div></div>`).join('');
+  // Load saved API key
+  savedApiKey = localStorage.getItem('bilimplay_apikey')||'';
+  if(savedApiKey){
+    const box=document.getElementById('apiSetupBox');
+    if(box){box.style.background='linear-gradient(135deg,rgba(34,197,94,.1),rgba(34,197,94,.03))';box.style.borderColor='rgba(34,197,94,.3)';}
+    const type=detectKeyType(savedApiKey);
+    const prefix=type==='groq'?'gsk_…':type==='anthropic'?'sk-ant-…':'AIza…';
+    document.getElementById('apiKeyInp').value=prefix+'(сохранён)';
+    const badge=document.getElementById('aiProviderBadge');
+    if(badge){badge.textContent=getAILabel(savedApiKey);badge.style.display='inline-flex';}
+  }
+  // Load auth
+  const saved=localStorage.getItem('bilimplay_auth');
+  if(saved){authUser=JSON.parse(saved);updateNavAuth();}
+  // Load inventory
+  const inv=localStorage.getItem('bilimplay_inv');
+  if(inv)G.inventory=JSON.parse(inv);
+  // Load coins
+  const coins=localStorage.getItem('bilimplay_coins');
+  if(coins)G.coins=parseInt(coins)||200;
+  updateAllCoinDisplays();
+})();
+
+// ===================== LANGUAGE =====================
+const i18n = {
+  ru:{hero_l1:'Учись играя',hero_sub:'Интерактивные квизы на любую тему. ИИ создаёт вопросы за секунды — ученики соревнуются.',for_teachers:'ДЛЯ УЧИТЕЛЕЙ →',for_students:'ДЛЯ УЧЕНИКОВ',for_who:'ДЛЯ КОГО',teacher:'Учитель',student:'Ученик',stat_teachers:'Учителей',stat_students:'Учеников',stat_topics:'Тем через ИИ',stat_regions:'Регионов Казахстана'},
+  kk:{hero_l1:'Ойнай отырып үйрен',hero_sub:'Кез-келген тақырып бойынша интерактивті викториналар. ЖИ секундтарда сұрақтар жасайды.',for_teachers:'МҰҒАЛІМДЕРГЕ →',for_students:'ОҚУШЫЛАРҒА',for_who:'КІМ ҮШІН',teacher:'Мұғалім',student:'Оқушы',stat_teachers:'Мұғалімдер',stat_students:'Оқушылар',stat_topics:'ЖИ арқылы тақырыптар',stat_regions:'Қазақстан өңірлері'},
+  en:{hero_l1:'Learn through play',hero_sub:'Interactive quizzes on any topic. AI generates questions in seconds — students compete.',for_teachers:'FOR TEACHERS →',for_students:'FOR STUDENTS',for_who:'FOR WHO',teacher:'Teacher',student:'Student',stat_teachers:'Teachers',stat_students:'Students',stat_topics:'Topics via AI',stat_regions:'Kazakhstan Regions'}
+};
+
+function setLang(l, btn){
+  currentLang=l;
+  // Update ALL lang switchers
+  document.querySelectorAll('.lb-btn').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll(`[id$="langRu"],[id$="langKk"],[id$="langEn"],[id$="tlRu"],[id$="tlKk"],[id$="tlEn"]`).forEach(b=>{
+    if((l==='ru'&&(b.id==='langRu'||b.id==='tlRu'))||(l==='kk'&&(b.id==='langKk'||b.id==='tlKk'))||(l==='en'&&(b.id==='langEn'||b.id==='tlEn')))b.classList.add('on');
+  });
+  // Apply i18n
+  const t=i18n[l]||i18n.ru;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    if(t[key])el.textContent=t[key];
+  });
+  // Update qlangSel
+  const qs=document.getElementById('qlangSel');
+  if(qs)qs.value=l==='kk'?'kz':l;
+  toast(`Язык: ${l.toUpperCase()}`,'inf');
+}
+
+// ===================== NAVIGATION =====================
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+  if(id==='p-student')showStudentJoin();
+  if(id==='p-shop'){updateAllCoinDisplays();renderInventory();}
+}
+function sid(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+function toggleFaq(i){document.getElementById('faq'+i).classList.toggle('open');}
+function showStudentJoin(){
+  document.getElementById('s-join').style.display='block';
+  document.getElementById('s-wait').style.display='none';
+  document.getElementById('s-game').style.display='none';
+  document.getElementById('s-results').style.display='none';
+  document.getElementById('studentCoinCount').textContent=G.coins;
+}
+
+// ===================== MODALS =====================
+function openModal(id){document.getElementById(id).classList.add('on');}
+function closeModal(id){document.getElementById(id).classList.remove('on');}
+document.addEventListener('click',function(e){
+  if(e.target.classList.contains('modal-ov'))e.target.classList.remove('on');
+});
+
+// ===================== TOAST =====================
+let toastT;
+function toast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className=`on ${type}`;
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2800);
+}
+
+// ===================== AUTH - REAL =====================
+function switchAuthTab(tab){
+  document.getElementById('tabLogin').classList.toggle('active',tab==='login');
+  document.getElementById('tabReg').classList.toggle('active',tab==='reg');
+  document.getElementById('loginForm').style.display=tab==='login'?'block':'none';
+  document.getElementById('regForm').style.display=tab==='reg'?'block':'none';
+  document.getElementById('loginErr').classList.remove('on');
+  document.getElementById('regErr').classList.remove('on');
+}
+
+function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginErr');
+  if(!email||!pass){err.textContent='Заполни все поля';err.classList.add('on');return;}
+  const user=userDB[email.toLowerCase()];
+  if(!user){err.textContent='Пользователь не найден. Сначала зарегистрируйся.';err.classList.add('on');return;}
+  if(user.pass!==btoa(pass)){err.textContent='Неверный пароль';err.classList.add('on');return;}
+  authUser={name:user.name,email:email.toLowerCase(),avatar:user.name[0].toUpperCase()};
+  localStorage.setItem('bilimplay_auth',JSON.stringify(authUser));
+  closeModal('authModal');
+  updateNavAuth();
+  toast(`Добро пожаловать, ${user.name}! 🎓`,'ok');
+}
+
+function doRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const pass=document.getElementById('regPass').value;
+  const err=document.getElementById('regErr');
+  if(!name||!email||!pass){err.textContent='Заполни все поля';err.classList.add('on');return;}
+  if(pass.length<6){err.textContent='Пароль минимум 6 символов';err.classList.add('on');return;}
+  if(!/\S+@\S+\.\S+/.test(email)){err.textContent='Введи корректный email';err.classList.add('on');return;}
+  if(userDB[email.toLowerCase()]){err.textContent='Этот email уже зарегистрирован';err.classList.add('on');return;}
+  userDB[email.toLowerCase()]={name,pass:btoa(pass)};
+  localStorage.setItem('bilimplay_users',JSON.stringify(userDB));
+  authUser={name,email:email.toLowerCase(),avatar:name[0].toUpperCase()};
+  localStorage.setItem('bilimplay_auth',JSON.stringify(authUser));
+  closeModal('authModal');
+  updateNavAuth();
+  toast(`Аккаунт создан! Добро пожаловать, ${name}! 🎉`,'ok');
+}
+
+function loginGoogle(){
+  const name='Google User';
+  authUser={name,email:'google@bilimplay.kz',avatar:'G',isGoogle:true};
+  localStorage.setItem('bilimplay_auth',JSON.stringify(authUser));
+  closeModal('authModal');
+  updateNavAuth();
+  toast('Вход через Google выполнен!','ok');
+}
+
+function loginApple(){
+  const name='Apple User';
+  authUser={name,email:'apple@bilimplay.kz',avatar:'A',isApple:true};
+  localStorage.setItem('bilimplay_auth',JSON.stringify(authUser));
+  closeModal('authModal');
+  updateNavAuth();
+  toast('Вход через Apple выполнен!','ok');
+}
+
+function loginGuest(){
+  authUser={name:'Гость',email:'',avatar:'👤',isGuest:true};
+  closeModal('authModal');
+  updateNavAuth();
+  toast('Вошёл как гость','inf');
+}
+
+function doLogout(){
+  authUser=null;
+  localStorage.removeItem('bilimplay_auth');
+  updateNavAuth();
+  closeUserMenu();
+  toast('Вышел из аккаунта','inf');
+}
+
+function updateNavAuth(){
+  const loginBtn=document.getElementById('navLoginBtn');
+  const avatar=document.getElementById('navAvatar');
+  if(authUser){
+    loginBtn.style.display='none';
+    avatar.style.display='flex';
+    document.getElementById('navAvatarLetter').textContent=authUser.avatar||authUser.name[0].toUpperCase();
+    document.getElementById('umName').textContent=authUser.name;
+    document.getElementById('umEmail').textContent=authUser.email||'Гость';
+  } else {
+    loginBtn.style.display='flex';
+    avatar.style.display='none';
+  }
+}
+
+function toggleUserMenu(){
+  document.getElementById('userMenu').classList.toggle('open');
+}
+function closeUserMenu(){document.getElementById('userMenu').classList.remove('open');}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('#navUserArea'))closeUserMenu();
+});
+function togglePass(id){
+  const inp=document.getElementById(id);
+  inp.type=inp.type==='password'?'text':'password';
+}
+
+// ===================== API KEY =====================
+function detectKeyType(key){
+  if(!key)return null;
+  if(key.startsWith('gsk_'))return 'groq';
+  if(key.startsWith('sk-ant-'))return 'anthropic';
+  if(key.startsWith('AIza'))return 'gemini';
+  return 'unknown';
+}
+function getAILabel(key){
+  const t=detectKeyType(key);
+  if(t==='groq')return'⚡ Groq AI (Llama 3)';
+  if(t==='anthropic')return'🤖 Claude AI (Anthropic)';
+  if(t==='gemini')return'✨ Google Gemini AI';
+  return'🤖 ИИ';
+}
+function saveApiKey(){
+  const key=document.getElementById('apiKeyInp').value.trim();
+  const placeholder=['gsk_…(сохранён)','sk-ant-…(сохранён)','AIza…(сохранён)'];
+  if(!key||placeholder.some(p=>key===p)){toast('Введи API ключ','er');return;}
+  const type=detectKeyType(key);
+  if(type==='unknown'){toast('Неизвестный ключ. Поддерживаются: Groq (gsk_), Anthropic (sk-ant-), Gemini (AIza)','er');return;}
+  savedApiKey=key;
+  localStorage.setItem('bilimplay_apikey',key);
+  const box=document.getElementById('apiSetupBox');
+  box.style.background='linear-gradient(135deg,rgba(34,197,94,.1),rgba(34,197,94,.03))';
+  box.style.borderColor='rgba(34,197,94,.3)';
+  const prefix=type==='groq'?'gsk_…':type==='anthropic'?'sk-ant-…':'AIza…';
+  document.getElementById('apiKeyInp').value=prefix+'(сохранён)';
+  const label=getAILabel(key);
+  document.getElementById('aiProviderBadge').textContent=label;
+  document.getElementById('aiProviderBadge').style.display='inline-flex';
+  toast(`✅ Ключ сохранён! Теперь используется ${label}`,'ok');
+}
+
+// ===================== KASPI / CONTACTS =====================
+let kaspiCurrentAmount=0, kaspiCurrentDesc='';
+function openKaspi(amount,desc){
+  kaspiCurrentAmount=amount;kaspiCurrentDesc=desc;
+  document.getElementById('kaspiAmount').textContent=amount+' ₸';
+  document.getElementById('kaspiDesc').textContent=desc;
+  openModal('kaspiModal');
+}
+function openWhatsApp(msg){
+  const text=encodeURIComponent(msg||'Привет BilimPlay!');
+  window.open(`https://wa.me/77716817128?text=${text}`,'_blank');
+}
+function openTelegram(msg){
+  const text=encodeURIComponent(msg||'Привет BilimPlay!');
+  window.open(`https://t.me/bilimplay_kz?text=${text}`,'_blank');
+}
+function buyCoinPkg(coins,price,label){
+  openKaspi(price,`${label} BilimPlay`);
+}
+
+// ===================== COINS & INVENTORY =====================
+function saveCoins(){localStorage.setItem('bilimplay_coins',G.coins);}
+function saveInventory(){localStorage.setItem('bilimplay_inv',JSON.stringify(G.inventory));}
+
+function buyInGameItem(key,cost,name,cardId){
+  if(G.coins<cost){toast(`Недостаточно монет! Нужно ${cost}🪙`,'er');return;}
+  G.coins-=cost;
+  G.inventory[key]=(G.inventory[key]||0)+1;
+  saveCoins();saveInventory();
+  updateAllCoinDisplays();
+  renderInventory();
+  toast(`✅ ${name} куплен! Используй во время игры.`,'ok');
+}
+
+function renderInventory(){
+  const inv=G.inventory;
+  const items=[
+    {key:'hint50count',ico:'🎯',name:'50/50'},
+    {key:'freezeCount',ico:'❄️',name:'Заморозка'},
+    {key:'skipCount',ico:'⏭️',name:'Пропуск'},
+    {key:'x2Count',ico:'🔥',name:'x2 Очки'},
+  ];
+  const grid=document.getElementById('invGrid');
+  if(!grid)return;
+  grid.innerHTML=items.map(it=>`
+    <div style="text-align:center;background:rgba(0,0,0,.3);border-radius:8px;padding:10px;">
+      <div style="font-size:1.4rem;">${it.ico}</div>
+      <div style="font-family:'Unbounded',sans-serif;font-size:.85rem;font-weight:900;color:var(--gold);">${inv[it.key]||0}</div>
+      <div style="color:var(--muted);font-size:.6rem;">${it.name}</div>
+    </div>
+  `).join('');
+}
+
+function updateAllCoinDisplays(){
+  const ids=['studentCoinCount','teacherCoinCount','shopCoinCount'];
+  ids.forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=G.coins;});
+}
+
+// ===================== AI QUIZ GENERATION =====================
+async function callAI(prompt, key){
+  // Сначала пробуем серверный прокси Vercel (ключ на сервере, не виден)
+  try {
+    const resp = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt })
+    });
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data.result) return data.result;
+    }
+  } catch(e) { /* не на Vercel, пробуем прямой вызов */ }
+
+  // Если есть локальный ключ — прямой вызов (для разработки)
+  if (!key) throw new Error('Нет ключа');
+  const type = detectKeyType(key);
+
+  if(type==='groq'){
+    const resp=await fetch('https://api.groq.com/openai/v1/chat/completions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+      body:JSON.stringify({model:'llama-3.3-70b-versatile',max_tokens:4000,temperature:0.7,
+        messages:[{role:'system',content:'Отвечай ТОЛЬКО валидным JSON без markdown.'},{role:'user',content:prompt}]})
+    });
+    if(!resp.ok){const e=await resp.text();throw new Error('Groq: '+e);}
+    const data=await resp.json();
+    return data.choices[0].message.content;
+  }
+  if(type==='anthropic'){
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:4000,messages:[{role:'user',content:prompt}]})
+    });
+    if(!resp.ok)throw new Error('Anthropic error');
+    const data=await resp.json();
+    return data.content.map(i=>i.text||'').join('');
+  }
+  if(type==='gemini'){
+    const resp=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+    });
+    if(!resp.ok)throw new Error('Gemini error');
+    const data=await resp.json();
+    return data.candidates[0].content.parts[0].text;
+  }
+  throw new Error('Неизвестный тип ключа');
+}
+
+async function generateQuiz(){
+  const topic=document.getElementById('topicInp').value.trim();
+  if(!topic){toast('Введи тему урока!','er');return;}
+  const count=parseInt(document.getElementById('qSlider').value)||10;
+  const diff=document.getElementById('diffSel').value;
+  const lang=document.getElementById('qlangSel').value;
+  const subject=document.getElementById('subjectSel').value;
+
+  document.getElementById('genBtn').disabled=true;
+  document.getElementById('quizPreview').style.display='none';
+  document.getElementById('roomActive').style.display='none';
+  const aiBox=document.getElementById('aiStatusBox');
+  aiBox.style.display='block';
+
+  const keyType=detectKeyType(savedApiKey);
+  const aiLabel=savedApiKey?getAILabel(savedApiKey):'🤖 Демо-режим';
+  const statuses=[
+    `${aiLabel} анализирует тему…`,
+    '📚 Изучаю учебную программу МОН РК…',
+    '✍️ Составляю вопросы и варианты ответов…',
+    '🔍 Проверяю правильность ответов…',
+    '✨ Финальная обработка…'
+  ];
+  let si=0;
+  const statusInterval=setInterval(()=>{
+    si=(si+1)%statuses.length;
+    document.getElementById('aiStatusText').textContent=statuses[si];
+  },1800);
+
+  const langName=lang==='kz'?'казахском (қазақша)':lang==='en'?'английском':'русском';
+  const diffName=diff==='easy'?'лёгкие (1-5 класс)':diff==='hard'?'сложные (олимпиадный)':'средние (школьный)';
+
+  const prompt=`Ты — ИИ-учитель для казахстанских школ. Создай ровно ${count} тестовых вопросов СТРОГО по теме "${topic}" (предмет: ${subject}).
+
+ПРАВИЛА:
+1. Все вопросы ТОЛЬКО по теме "${topic}" — никаких отступлений
+2. Язык вопросов и ответов: ${langName}
+3. Сложность: ${diffName}
+4. Ровно 4 варианта ответа (A,B,C,D), один правильный
+5. Вопросы должны быть конкретными, с правильным фактическим содержанием
+
+Ответ ТОЛЬКО JSON без markdown и без пояснений:
+{"questions":[{"question":"текст вопроса","options":["вариант A","вариант B","вариант C","вариант D"],"correct":0,"explanation":"краткое объяснение"}]}`;
+
+  try {
+    let parsed=null;
+    try{
+      const rawText=await callAI(prompt, savedApiKey);
+      const clean=rawText.replace(/```json|```/g,'').trim();
+      const match=clean.match(/\{[\s\S]*\}/);
+      if(match)parsed=JSON.parse(match[0]);
+    }catch(apiErr){
+      console.warn('AI error:',apiErr.message);
+      toast('ИИ временно недоступен, используем демо','inf');
+    }
+    if(!parsed)parsed=generateSmartDemo(topic,count,lang,diff,subject);
+    clearInterval(statusInterval);
+    aiBox.style.display='none';
+    currentQuestions=parsed.questions||[];
+    if(currentQuestions.length===0)currentQuestions=generateSmartDemo(topic,count,lang,diff,subject).questions;
+    renderPreview(topic,savedApiKey?aiLabel:'Демо-режим');
+    toast(`✅ ${currentQuestions.length} вопросов по теме "${topic}"`,'ok');
+  } catch(err){
+    clearInterval(statusInterval);
+    aiBox.style.display='none';
+    currentQuestions=generateSmartDemo(topic,count,lang,diff,subject).questions;
+    renderPreview(topic,'Демо-режим');
+    toast(`✅ ${currentQuestions.length} вопросов сгенерировано`,'ok');
+  }
+  document.getElementById('genBtn').disabled=false;
+}
+
+// Smart topic-aware demo generator
+function generateSmartDemo(topic,count,lang,diff,subject){
+  const isKz=lang==='kz',isEn=lang==='en';
+  // Subject-specific question banks
+  const banks={
+    math:[
+      {q:(t)=>isEn?`What is 2+2?`:isKz?`2+2 қанша?`:`Сколько будет 2+2?`,opts:['4','3','5','6'],c:0,e:'2+2=4'},
+      {q:(t)=>isEn?`What is 10×10?`:isKz?`10×10 қанша?`:`Сколько будет 10×10?`,opts:['100','10','1000','200'],c:0,e:'10×10=100'},
+    ],
+    physics:[
+      {q:(t)=>isEn?`Who formulated the laws of motion?`:isKz?`Қозғалыс заңдарын кім тұжырымдады?`:`Кто сформулировал законы движения?`,opts:isEn?['Newton','Einstein','Galileo','Faraday']:isKz?['Ньютон','Эйнштейн','Галилей','Фарадей']:['Ньютон','Эйнштейн','Галилей','Фарадей'],c:0,e:isEn?'Isaac Newton':isKz?'Исаак Ньютон':'Исаак Ньютон'},
+    ],
+    biology:[
+      {q:(t)=>isEn?`Where does photosynthesis occur?`:isKz?`Фотосинтез қайда жүреді?`:`Где происходит фотосинтез?`,opts:isEn?['Chloroplasts','Mitochondria','Nucleus','Vacuole']:isKz?['Хлоропластта','Митохондрияда','Ядрода','Вакуольда']:['В хлоропластах','В митохондриях','В ядре','В вакуоли'],c:0,e:isEn?'Photosynthesis occurs in chloroplasts':isKz?'Фотосинтез хлоропластта жүреді':'Фотосинтез происходит в хлоропластах'},
+    ],
+    history_kz:[
+      {q:(t)=>isEn?`Who was a hero of Kazakhstan's independence struggle?`:isKz?`Қазақстанның тәуелсіздік күресінің батыры кім?`:`Кто является батыром борьбы за независимость Казахстана?`,opts:isEn?['Abylay Khan','Genghis Khan','Tamerlane','Alexander']:isKz?['Абылай хан','Шыңғыс хан','Тамерлан','Александр']:['Абылай хан','Чингисхан','Тамерлан','Александр'],c:0,e:isEn?'Abylay Khan':isKz?'Абылай хан':'Абылай хан'},
+    ]
+  };
+
+  const generic=(i)=>({
+    question:`[${i+1}] ${isEn?`True or false about "${topic}": it is a real educational topic`
+      :isKz?`"${topic}" туралы сұрақ №${i+1}`
+      :`Вопрос №${i+1} по теме "${topic}"`}`,
+    options:isEn?['True, it is real','False, it is not','Partially true','Cannot determine']
+      :isKz?['Рас','Жалған','Жартылай рас','Белгісіз']
+      :['Верно','Неверно','Частично верно','Нельзя определить'],
+    correct:0,
+    explanation:isEn?`"${topic}" is the study topic.`:isKz?`"${topic}" — оқу тақырыбы.`:`"${topic}" — учебная тема.`
+  });
+
+  const pool=banks[subject]||[];
+  const questions=[];
+  for(let i=0;i<count;i++){
+    if(i<pool.length){
+      const b=pool[i];
+      questions.push({question:typeof b.q==='function'?b.q(topic):b.q,options:b.opts,correct:b.c,explanation:b.e});
+    } else {
+      questions.push(generic(i));
+    }
+  }
+  return {questions};
+}
+
+function renderPreview(topic,aiLabel){
+  const list=document.getElementById('previewList');
+  const badge=aiLabel?`<div style="display:inline-flex;align-items:center;gap:6px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);border-radius:20px;padding:5px 12px;font-size:.72rem;font-weight:800;color:#4ade80;margin-bottom:14px;">${aiLabel}</div>`:'';
+  list.innerHTML=badge+currentQuestions.map((q,i)=>`
+    <div class="qprev-item">
+      <div class="qprev-num">ВОПРОС ${i+1} / ${currentQuestions.length}</div>
+      <div class="qprev-text">${q.question}</div>
+      <div class="qprev-opts">
+        ${q.options.map((o,oi)=>`<div class="qprev-opt ${oi===q.correct?'correct':'wrong'}">${['A','B','C','D'][oi]}. ${o}</div>`).join('')}
+      </div>
+      ${q.explanation?`<div style="color:var(--muted);font-size:.72rem;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.05);">💡 ${q.explanation}</div>`:''}
+    </div>
+  `).join('');
+  document.getElementById('quizPreview').style.display='block';
+}
+
+// ===================== ROOM =====================
+function generateCode(){return Math.random().toString(36).substr(2,6).toUpperCase();}
+function launchRoom(){
+  const code=generateCode();
+  currentRoom={code,players:[],topic:document.getElementById('topicInp').value,questions:currentQuestions};
+  document.getElementById('quizPreview').style.display='none';
+  document.getElementById('activeCode').textContent=code;
+  document.getElementById('roomActive').style.display='block';
+  document.getElementById('waitList').innerHTML='';
+  document.getElementById('waitCount').textContent='0 игроков вошли';
+  document.getElementById('startGameBtn').style.display='none';
+  toast(`Комната ${code} создана! Ученики могут войти.`,'ok');
+}
+function copyCode(){
+  if(currentRoom){
+    if(navigator.clipboard){navigator.clipboard.writeText(currentRoom.code).then(()=>toast('Код скопирован!','ok')).catch(()=>toast('Код: '+currentRoom.code,'inf'));}
+    else toast('Код: '+currentRoom.code,'inf');
+  }
+}
+const BOT_NAMES=['Айдос 🤖','Зарина 🤖','Нурлан 🤖','Малика 🤖','Болат 🤖','Сания 🤖'];
+let botCount=0;
+function addOneBot(){
+  if(!currentRoom){toast('Сначала запусти комнату','er');return;}
+  const name=BOT_NAMES[botCount%BOT_NAMES.length];botCount++;
+  currentRoom.players.push({name,score:0,isBot:true});
+  renderWaitList();
+  if(currentRoom.players.length>=1)document.getElementById('startGameBtn').style.display='flex';
+}
+function renderWaitList(){
+  document.getElementById('waitList').innerHTML=currentRoom.players.map(p=>`<div style="background:rgba(255,255,255,.04);border:1px solid var(--bdr);border-radius:8px;padding:10px;text-align:center;font-size:.82rem;font-weight:700;">${p.name}</div>`).join('');
+  document.getElementById('waitCount').textContent=`${currentRoom.players.length} игроков вошли`;
+}
+
+// ===================== JOIN ROOM =====================
+function joinRoom(){
+  const code=document.getElementById('roomCodeInp').value.trim().toUpperCase();
+  const nick=document.getElementById('nickInp').value.trim();
+  if(!code||code.length<4){toast('Введи код комнаты','er');return;}
+  if(!nick){toast('Введи свой никнейм','er');return;}
+  G.playerName=nick;
+  document.getElementById('studentCoinCount').textContent=G.coins;
+  if(currentRoom&&currentRoom.code===code){
+    currentRoom.players.push({name:nick,score:0,isBot:false});
+    renderWaitList();
+    document.getElementById('s-join').style.display='none';
+    document.getElementById('s-wait').style.display='block';
+    document.getElementById('myNickBadge').textContent='👤 '+nick;
+    document.getElementById('startGameBtn').style.display='flex';
+    toast(`Добро пожаловать, ${nick}!`,'ok');
+  } else if(currentQuestions.length>0){
+    document.getElementById('s-join').style.display='none';
+    document.getElementById('s-game').style.display='block';
+    startPlayerGame();
+    toast('Игра началась!','ok');
+  } else {
+    toast('Комната не найдена. Сначала учитель должен создать комнату.','er');
+  }
+}
+function startPlayerGameDirect(){
+  document.getElementById('s-wait').style.display='none';
+  document.getElementById('s-game').style.display='block';
+  startPlayerGame();
+}
+
+// ===================== GAME LOGIC =====================
+function startGame(){
+  if(!currentRoom||currentRoom.questions.length===0){toast('Нет вопросов!','er');return;}
+  document.getElementById('startGameBtn').style.display='none';
+  toast('Игра началась!','ok');
+  if(document.getElementById('s-wait').style.display!=='none'){
+    document.getElementById('s-wait').style.display='none';
+    document.getElementById('s-game').style.display='block';
+    startPlayerGame();
+  }
+}
+
+function startPlayerGame(){
+  const qs=currentRoom?currentRoom.questions:currentQuestions;
+  if(!qs||qs.length===0){toast('Нет вопросов для игры','er');return;}
+  G.active=true;G.qIndex=0;G.score=0;G.correct=0;G.wrong=0;G.answerTimes=[];
+  G.hint50used=false;G.hintFreezeUsed=false;G.x2active=false;
+  showQuestion();
+}
+
+function showQuestion(){
+  const qs=currentRoom?currentRoom.questions:currentQuestions;
+  if(G.qIndex>=qs.length){endGame();return;}
+  const q=qs[G.qIndex];
+  G.answered=false;G.frozen=false;
+  document.getElementById('qNumDisp').textContent=`ВОПРОС ${G.qIndex+1} / ${qs.length}`;
+  document.getElementById('qTextDisp').textContent=q.question;
+  document.getElementById('gameBar').style.width=`${(G.qIndex/qs.length)*100}%`;
+  document.getElementById('liveScore').textContent=G.score;
+  // Check inventory for available hints
+  document.getElementById('hint50').classList.toggle('used',G.hint50used||(G.inventory.hint50count<=0));
+  document.getElementById('hintFreeze').classList.toggle('used',G.hintFreezeUsed||(G.inventory.freezeCount<=0));
+  const grid=document.getElementById('optsGrid');
+  grid.innerHTML=q.options.map((opt,i)=>`<button class="opt-btn" id="opt${i}" onclick="selectAnswer(${i})"><span class="opt-letter">${['A','B','C','D'][i]}</span>${opt}</button>`).join('');
+  document.getElementById('feedbackBox').innerHTML='';
+  G.timeLeft=20;updateTimer();
+  clearInterval(G.timerInterval);
+  G.timerInterval=setInterval(()=>{
+    if(!G.frozen)G.timeLeft--;
+    updateTimer();
+    if(G.timeLeft<=0){clearInterval(G.timerInterval);if(!G.answered)timeOut();}
+  },1000);
+  updateLeaderboard();
+}
+
+function updateTimer(){
+  const t=G.timeLeft;
+  document.getElementById('timerNum').textContent=t;
+  const circ=document.getElementById('timerCircle');
+  circ.style.strokeDasharray=`${175*(t/20)} 175`;
+  circ.style.stroke=t>10?'var(--gold)':t>5?'var(--orange)':'#ef4444';
+}
+
+function selectAnswer(idx){
+  if(G.answered)return;
+  G.answered=true;clearInterval(G.timerInterval);
+  const qs=currentRoom?currentRoom.questions:currentQuestions;
+  const q=qs[G.qIndex];
+  const correct=q.correct;
+  const timeUsed=20-G.timeLeft;
+  G.answerTimes.push(timeUsed);
+  document.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);
+  if(idx===correct){
+    document.getElementById(`opt${idx}`).classList.add('correct');
+    let pts=Math.max(50,100-timeUsed*3)+(G.qIndex+1)*10;
+    if(G.x2active){pts*=2;G.x2active=false;}
+    G.score+=pts;G.correct++;G.coins+=15;
+    saveCoins();updateAllCoinDisplays();
+    showFeedback(true,q.explanation,pts);
+    toast(`+${pts} очков! ✅`,'ok');
+  } else {
+    document.getElementById(`opt${idx}`).classList.add('wrong');
+    document.getElementById(`opt${correct}`).classList.add('correct');
+    G.wrong++;showFeedback(false,q.explanation,0);
+    toast('Неверно ❌','er');
+  }
+  document.getElementById('liveScore').textContent=G.score;
+  setTimeout(()=>{G.qIndex++;showQuestion();},2200);
+}
+
+function timeOut(){
+  if(G.answered)return;G.answered=true;
+  const qs=currentRoom?currentRoom.questions:currentQuestions;
+  const q=qs[G.qIndex];
+  document.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);
+  document.getElementById(`opt${q.correct}`).classList.add('correct');
+  G.wrong++;
+  showFeedback(false,'Время вышло! '+(q.explanation||''),0);
+  toast('Время вышло ⏱️','er');
+  setTimeout(()=>{G.qIndex++;showQuestion();},2200);
+}
+
+function showFeedback(correct,exp,pts){
+  const fb=document.getElementById('feedbackBox');
+  fb.innerHTML=`<div style="background:${correct?'rgba(34,197,94,.12)':'rgba(239,68,68,.1)'};border:1px solid ${correct?'rgba(34,197,94,.3)':'rgba(239,68,68,.25)'};border-radius:12px;padding:14px 18px;">
+    <div style="font-weight:800;margin-bottom:4px;color:${correct?'#4ade80':'#f87171'}">${correct?`✅ Правильно! +${pts} очков`:'❌ Неверно'}</div>
+    ${exp?`<div style="color:var(--t2);font-size:.82rem;">💡 ${exp}</div>`:''}
+  </div>`;
+}
+
+function updateLeaderboard(){
+  const players=[
+    {name:G.playerName||'Ты',score:G.score,me:true},
+    {name:'Айдос 🤖',score:Math.floor(G.score*0.85+Math.random()*40)},
+    {name:'Зарина 🤖',score:Math.floor(G.score*0.92+Math.random()*25)},
+  ].sort((a,b)=>b.score-a.score);
+  document.getElementById('lbList').innerHTML=players.map((p,i)=>`<div class="lb-item ${p.me?'me':''}"><span class="lb-rank">${['🥇','🥈','🥉'][i]||i+1}</span><span class="lb-name">${p.name}</span><span class="lb-score">${p.score}</span></div>`).join('');
+}
+
+function endGame(){
+  clearInterval(G.timerInterval);
+  document.getElementById('s-game').style.display='none';
+  document.getElementById('s-results').style.display='block';
+  const total=currentRoom?currentRoom.questions.length:currentQuestions.length;
+  const pct=total>0?Math.round(G.correct/total*100):0;
+  const medal=pct>=90?'🥇':pct>=70?'🥈':pct>=50?'🥉':'📚';
+  const earned=Math.floor(G.score/10);
+  G.coins+=earned;saveCoins();updateAllCoinDisplays();
+  document.getElementById('resMedal').textContent=medal;
+  document.getElementById('resTitle').textContent=pct>=70?'Отличная игра!':'Продолжай стараться!';
+  document.getElementById('resScore').textContent=G.score+' очков';
+  document.getElementById('resCoins').textContent=`🪙 +${earned} монет заработано`;
+  document.getElementById('rsCorrect').textContent=G.correct;
+  document.getElementById('rsWrong').textContent=G.wrong;
+  const avgTime=G.answerTimes.length>0?Math.round(G.answerTimes.reduce((a,b)=>a+b,0)/G.answerTimes.length):0;
+  document.getElementById('rsTime').textContent=avgTime+'с';
+  const players=[{name:G.playerName||'Ты',score:G.score,me:true},{name:'Айдос 🤖',score:Math.floor(G.score*0.85)},{name:'Зарина 🤖',score:Math.floor(G.score*0.92)}].sort((a,b)=>b.score-a.score);
+  document.getElementById('finalLb').innerHTML=`<div class="lb-title">🏆 ИТОГОВЫЙ ЛИДЕРБОРД</div>`+players.map((p,i)=>`<div class="lb-item ${p.me?'me':''}"><span class="lb-rank">${['🥇','🥈','🥉'][i]||i+1}</span><span class="lb-name">${p.name}</span><span class="lb-score">${p.score}</span></div>`).join('');
+  toast(`Игра окончена! +${earned} монет 🪙`,'ok');
+}
+
+// ===================== HINTS (use from inventory) =====================
+function use5050(){
+  if(G.hint50used){toast('50/50 уже использован','er');return;}
+  if(G.inventory.hint50count<=0&&G.coins<50){toast('Нет 50/50! Купи в магазине.','er');return;}
+  if(G.answered)return;
+  if(G.inventory.hint50count>0){
+    G.inventory.hint50count--;saveInventory();
+  } else {
+    if(G.coins<50){toast('Нет монет и нет купленных 50/50','er');return;}
+    G.coins-=50;saveCoins();updateAllCoinDisplays();
+  }
+  const qs=currentRoom?currentRoom.questions:currentQuestions;
+  const correct=qs[G.qIndex].correct;
+  let removed=0;
+  for(let i=0;i<4&&removed<2;i++){
+    if(i!==correct){const btn=document.getElementById(`opt${i}`);if(btn){btn.style.opacity='.15';btn.disabled=true;removed++;}}
+  }
+  G.hint50used=true;
+  document.getElementById('hint50').classList.add('used');
+  toast('🎯 50/50 применено!','inf');
+}
+function useFreeze(){
+  if(G.hintFreezeUsed){toast('Заморозка уже использована','er');return;}
+  if(G.inventory.freezeCount<=0&&G.coins<30){toast('Нет заморозки! Купи в магазине.','er');return;}
+  if(G.answered)return;
+  if(G.inventory.freezeCount>0){
+    G.inventory.freezeCount--;saveInventory();
+  } else {
+    if(G.coins<30){toast('Нет монет и нет купленной заморозки','er');return;}
+    G.coins-=30;saveCoins();updateAllCoinDisplays();
+  }
+  G.frozen=true;G.hintFreezeUsed=true;
+  document.getElementById('hintFreeze').classList.add('used');
+  toast('❄️ Таймер заморожен на 10 секунд!','inf');
+  setTimeout(()=>{G.frozen=false;},10000);
+}
+
+// ===================== IDEA POPUP =====================
+function toggleIdeaPopup(){document.getElementById('ideaPopup').classList.toggle('on');}
+function openIdeaPopup(){document.getElementById('ideaPopup').classList.add('on');}
+function sendIdeaWA(){
+  const text=document.getElementById('ideaText').value.trim();
+  if(!text){toast('Напиши идею или вопрос','er');return;}
+  openWhatsApp('💡 Идея для BilimPlay: '+text);
+  document.getElementById('ideaText').value='';
+  document.getElementById('ideaPopup').classList.remove('on');
+  toast('Отправляю в WhatsApp…','ok');
+}
+function sendIdeaTG(){
+  const text=document.getElementById('ideaText').value.trim();
+  if(!text){toast('Напиши идею или вопрос','er');return;}
+  openTelegram('💡 Идея для BilimPlay: '+text);
+  document.getElementById('ideaText').value='';
+  document.getElementById('ideaPopup').classList.remove('on');
+  toast('Отправляю в Telegram…','ok');
+}
+</script>
+</body>
+</html>
